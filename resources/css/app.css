@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * School Management System — theme tokens.
+ * Light  = v13 Burgundy Rose (sidebar #4C0519, accent #BE123C, page #FFF1F2)
+ * Dark   = v14 Midnight Dark (sidebar #0B1220, page #0F172A, cards #1E293B, accent #22D3EE)
+ */
+@theme {
+    --color-burgundy: #4c0519;
+    --color-burgundy-deep: #38041a;
+    --color-burgundy-soft: #6d1a30;
+    --color-rose-accent: #be123c;
+    --color-rose-accent-dark: #9f1239;
+    --color-page: #fff1f2;
+    --color-night: #0b1220;
+    --color-night-page: #0f172a;
+    --color-night-card: #1e293b;
+    --color-night-border: #334155;
+    --color-cyan-accent: #22d3ee;
+    --color-cyan-accent-dark: #0891b2;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    @apply bg-page text-slate-900 dark:bg-night-page dark:text-slate-100;
+}
+
+/* Page fade/slide transition (~200ms, matches the Figma prototype feel) */
+.page-enter-active,
+.page-leave-active {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(6px);
+}
+.page-leave-to {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+/* Thin scrollbars for sidebar / dropdowns */
+.thin-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 9999px;
+}
+
+/* ---- Print (fee vouchers & receipts) ---- */
+/* Fee voucher: ONE A4 landscape page per voucher, copies side by side. */
+@page voucher-landscape {
+    size: A4 landscape;
+    margin: 7mm;
+}
+.voucher-sheet {
+    page: voucher-landscape;
+    width: 100%;
+    max-width: 1180px;
+    aspect-ratio: 297 / 210;
+}
+@media print {
+    @page { margin: 10mm; }
+    html, body { background: #fff !important; color: #0f172a !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-page-break { break-after: page; page-break-after: always; }
+    .print-page-break:last-child { break-after: auto; page-break-after: auto; }
+    .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .voucher-sheet {
+        width: 283mm;
+        height: 196mm;
+        max-width: none;
+        aspect-ratio: auto;
+        margin: 0;
+        overflow: hidden;
+        break-after: page;
+        page-break-after: always;
+    }
+    .voucher-sheet:last-child { break-after: auto; page-break-after: auto; }
+    .thermal-doc { width: 80mm; max-width: 80mm; margin: 0 auto; }
+}
+@media screen {
+    .thermal-doc { width: 80mm; max-width: 100%; }
+}
