@@ -93,7 +93,7 @@ function submitCancel(reason) {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Send class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Voucher Posting</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Send class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Voucher Posting</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Post draft vouchers so parents can pay against them. Posted vouchers cannot be edited or deleted.</p>
             </div>
             <button v-if="canManage" type="button" :disabled="!selectedIds.length || bulkForm.processing" :class="btnPrimary" @click="postSelected">
@@ -101,9 +101,9 @@ function submitCancel(reason) {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
-        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             <SummaryCard label="Draft Vouchers" :value="summary.draft_count ?? 0" :sub="summary.draft_amount !== undefined ? fmtRs(summary.draft_amount) : ''" tone="text-sky-600 dark:text-sky-400" />
             <SummaryCard label="Posted Vouchers" :value="summary.posted_count ?? 0" :sub="summary.posted_amount !== undefined ? fmtRs(summary.posted_amount) : ''" tone="text-violet-600 dark:text-violet-400" />
             <SummaryCard label="Cancelled" :value="summary.cancelled_count ?? 0" tone="text-red-600 dark:text-red-400" />
@@ -111,14 +111,14 @@ function submitCancel(reason) {
             <SummaryCard label="Posted Amount" :value="fmtRs(summary.posted_amount)" />
         </div>
 
-        <form v-if="editing && canManage" @submit.prevent="submitEdit" :class="cardCls" class="mt-4 max-w-md p-5">
+        <form v-if="editing && canManage" @submit.prevent="submitEdit" :class="cardCls" class="mt-4 max-w-md p-4">
             <h2 class="text-base font-semibold">Edit Due Date — {{ editing.voucher_no ?? ('#' + editing.id) }}</h2>
             <div class="mt-4">
                 <label :class="labelCls">Due Date <span class="text-red-500">*</span></label>
                 <input v-model="editForm.due_date" type="date" :class="inputCls" class="w-full" required />
                 <p v-if="editForm.errors.due_date" :class="errCls">{{ editForm.errors.due_date }}</p>
             </div>
-            <div class="mt-5 flex gap-2">
+            <div class="mt-4 flex gap-2">
                 <button type="submit" :disabled="editForm.processing" :class="btnPrimary">Save Due Date</button>
                 <button type="button" :class="btnGhost" @click="editing = null">Cancel</button>
             </div>
@@ -153,8 +153,8 @@ function submitCancel(reason) {
 
         <div :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th v-if="canManage" :class="thCls" class="w-10">
                             <input type="checkbox" :class="checkCls" title="Select all drafts on this page"
                                 :checked="draftIdsOnPage.length > 0 && draftIdsOnPage.every((id) => selectedIds.includes(id))"
@@ -187,13 +187,13 @@ function submitCancel(reason) {
                         </td>
                         <td :class="tdCls">
                             <span class="flex items-center justify-end gap-1">
-                                <Link :href="`/fees/vouchers/${v.id}`" :class="iconBtnCls" title="View voucher"><Eye class="h-4 w-4" /></Link>
-                                <Link :href="`/fees/printing/voucher/${v.id}`" :class="iconBtnCls" title="Print voucher"><Printer class="h-4 w-4" /></Link>
+                                <Link :href="`/fees/vouchers/${v.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="View voucher"><Eye class="h-4 w-4" /></Link>
+                                <Link :href="`/fees/printing/voucher/${v.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print voucher"><Printer class="h-4 w-4" /></Link>
                                 <template v-if="canManage">
-                                    <button v-if="isDraft(v)" type="button" :class="iconBtnCls" title="Post voucher" @click="postOne(v)"><Send class="h-4 w-4" /></button>
-                                    <button v-if="isDraft(v)" type="button" :class="iconBtnCls" title="Edit due date" @click="openEdit(v)"><Pencil class="h-4 w-4" /></button>
-                                    <button v-if="lifecycle(v) !== 'cancelled'" type="button" :class="iconBtnDangerCls" title="Cancel voucher" @click="cancelling = v"><X class="h-4 w-4" /></button>
-                                    <button v-if="isDraft(v)" type="button" :class="iconBtnDangerCls" title="Delete draft voucher" @click="destroyRow(v)"><Trash2 class="h-4 w-4" /></button>
+                                    <button v-if="isDraft(v)" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-emerald-100 text-emerald-700 ring-emerald-300 hover:bg-emerald-200 hover:text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400 dark:ring-emerald-900" title="Post voucher" @click="postOne(v)"><Send class="h-4 w-4" /></button>
+                                    <button v-if="isDraft(v)" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900" title="Edit due date" @click="openEdit(v)"><Pencil class="h-4 w-4" /></button>
+                                    <button v-if="lifecycle(v) !== 'cancelled'" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Cancel voucher" @click="cancelling = v"><X class="h-4 w-4" /></button>
+                                    <button v-if="isDraft(v)" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" title="Delete draft voucher" @click="destroyRow(v)"><Trash2 class="h-4 w-4" /></button>
                                 </template>
                             </span>
                         </td>

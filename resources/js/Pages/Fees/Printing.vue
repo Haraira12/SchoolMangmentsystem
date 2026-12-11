@@ -68,13 +68,13 @@ const summaryCards = computed(() => {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Printer class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Voucher Printing</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Printer class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Voucher Printing</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Print single vouchers or a whole month / class in bulk — A4 or thermal, with school, student and bank copies.</p>
             </div>
             <Link :href="bulkHref" :class="btnPrimary"><Printer class="h-4 w-4" /> Bulk Print</Link>
         </div>
 
-        <div v-if="summaryCards.length" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div v-if="summaryCards.length" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <SummaryCard v-for="c in summaryCards" :key="c.label" :label="c.label" :value="c.value" />
         </div>
 
@@ -123,8 +123,8 @@ const summaryCards = computed(() => {
 
         <div :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th :class="thCls">Voucher</th><th :class="thCls">Student</th><th :class="thCls">Month</th>
                         <th :class="thCls">Due Date</th><th :class="thCls" class="text-right">Total Due</th>
                         <th :class="thCls" class="text-right">Paid</th><th :class="thCls" class="text-right">Remaining</th>
@@ -149,8 +149,8 @@ const summaryCards = computed(() => {
                         </td>
                         <td :class="tdCls">
                             <span class="flex items-center justify-end gap-1">
-                                <Link :href="`/fees/vouchers/${v.id}`" :class="iconBtnCls" title="View voucher"><Eye class="h-4 w-4" /></Link>
-                                <Link :href="printHref(v.id)" :class="iconBtnCls" title="Print voucher"><Printer class="h-4 w-4" /></Link>
+                                <Link :href="`/fees/vouchers/${v.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="View voucher"><Eye class="h-4 w-4" /></Link>
+                                <Link :href="printHref(v.id)" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print voucher"><Printer class="h-4 w-4" /></Link>
                             </span>
                         </td>
                     </tr>

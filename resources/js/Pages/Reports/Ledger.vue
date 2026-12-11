@@ -77,7 +77,7 @@ function openLedger(id) {
 
             <div :class="reportTableWrapCls">
                 <table class="w-full text-sm">
-                    <thead class="sticky top-0 bg-white dark:bg-night-card print:static print:bg-white">
+                    <thead class="sticky top-0 border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700 print:static">
                         <tr :class="theadRowCls">
                             <th :class="reportThCls">Student</th>
                             <th :class="reportThCls">Class</th>
@@ -111,8 +111,8 @@ function openLedger(id) {
                             </td>
                             <td :class="reportTdCls" class="print:hidden" @click.stop>
                                 <span class="flex items-center justify-end gap-1">
-                                    <Link :href="`/reports/ledger/${r.id}`" :class="iconBtnCls" title="Open fee ledger"><Eye class="h-4 w-4" /></Link>
-                                    <Link :href="`/reports/ledger/${r.id}/print`" :class="iconBtnCls" title="Print fee ledger"><Printer class="h-4 w-4" /></Link>
+                                    <Link :href="`/reports/ledger/${r.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="Open fee ledger"><Eye class="h-4 w-4" /></Link>
+                                    <Link :href="`/reports/ledger/${r.id}/print`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print fee ledger"><Printer class="h-4 w-4" /></Link>
                                 </span>
                             </td>
                         </tr>

@@ -45,13 +45,13 @@ function submitCancel(reason) {
 
 <template>
     <AppLayout>
-        <Link href="/fees/posting" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/fees/posting" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Voucher Posting
         </Link>
 
         <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-semibold">Voucher {{ v.voucher_no ?? ('#' + v.id) }}
+                <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">Voucher {{ v.voucher_no ?? ('#' + v.id) }}
                     <span class="text-base font-normal text-slate-400">{{ v.month_label ?? fmtMonth(v.month) }}</span>
                 </h1>
                 <p class="mt-1 flex flex-wrap items-center gap-2 text-sm">
@@ -64,28 +64,28 @@ function submitCancel(reason) {
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <Link :href="`/fees/printing/voucher/${v.id}`" :class="btnGhost"><Printer class="h-4 w-4" /> Print</Link>
-                <Link v-if="student.id" :href="`/fees/collection?student=${student.id}`" :class="btnGhost"><Receipt class="h-4 w-4" /> Collect</Link>
+                <Link :href="`/fees/printing/voucher/${v.id}`" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900"><Printer class="h-4 w-4" /> Print</Link>
+                <Link v-if="student.id" :href="`/fees/collection?student=${student.id}`" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900"><Receipt class="h-4 w-4" /> Collect</Link>
                 <button v-if="canManage && lifecycle === 'draft'" type="button" :class="btnPrimary" @click="postOne"><Send class="h-4 w-4" /> Post Voucher</button>
-                <button v-if="canManage && lifecycle !== 'cancelled'" type="button" :class="btnGhost" @click="showCancel = true"><X class="h-4 w-4" /> Cancel Voucher</button>
+                <button v-if="canManage && lifecycle !== 'cancelled'" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" @click="showCancel = true"><X class="h-4 w-4" /> Cancel Voucher</button>
             </div>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
-        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <SummaryCard label="Total Due" :value="fmtRs(v.total_due)" />
             <SummaryCard label="Paid" :value="fmtRs(v.paid_amount ?? 0)" tone="text-emerald-600 dark:text-emerald-400" />
             <SummaryCard label="Remaining" :value="fmtRs(v.remaining ?? v.total_due)" tone="text-amber-600 dark:text-amber-400" />
             <SummaryCard label="Due Date" :value="fmtDate(v.due_date)" :sub="v.posted_at ? 'posted ' + fmtDate(v.posted_at) : ''" />
         </div>
 
-        <div class="mt-5 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-night-border">
+        <div class="mt-4 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-night-border">
             <button v-for="t in tabs" :key="t.key" @click="tab = t.key"
                 :class="['shrink-0 rounded-t-lg px-4 py-2 text-sm font-medium transition', tab === t.key ? 'border-b-2 border-rose-accent text-rose-accent dark:border-cyan-accent dark:text-cyan-accent' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400']">{{ t.label }}</button>
         </div>
 
-        <div v-if="tab === 'summary'" :class="cardCls" class="mt-4 p-5">
+        <div v-if="tab === 'summary'" :class="cardCls" class="mt-4 p-4">
             <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div v-for="[label, value] in [
                     ['Student', student.name], ['Admission No.', student.admission_no], ['Roll No.', student.roll_no],
@@ -104,7 +104,7 @@ function submitCancel(reason) {
 
         <div v-if="tab === 'items'" :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700"><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                     <th :class="thCls">Fee Head</th><th :class="thCls">Type</th><th :class="thCls">Frequency</th><th :class="thCls" class="text-right">Amount</th>
                 </tr></thead>
                 <tbody>
@@ -121,7 +121,7 @@ function submitCancel(reason) {
 
         <div v-if="tab === 'payments'" :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700"><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                     <th :class="thCls">Receipt No.</th><th :class="thCls">Method</th><th :class="thCls">Date</th>
                     <th :class="thCls">Status</th><th :class="thCls" class="text-right">Amount</th><th :class="thCls" class="text-right">Actions</th>
                 </tr></thead>
@@ -137,7 +137,7 @@ function submitCancel(reason) {
                         <td :class="tdCls" class="text-right font-medium">{{ fmtRs(p.amount) }}</td>
                         <td :class="tdCls">
                             <span class="flex justify-end">
-                                <Link v-if="p.id" :href="`/fees/collection/receipt/${p.id}`" :class="iconBtnCls" title="Print receipt"><Printer class="h-4 w-4" /></Link>
+                                <Link v-if="p.id" :href="`/fees/collection/receipt/${p.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print receipt"><Printer class="h-4 w-4" /></Link>
                             </span>
                         </td>
                     </tr>
@@ -146,7 +146,7 @@ function submitCancel(reason) {
             </table>
         </div>
 
-        <div v-if="tab === 'history'" :class="cardCls" class="mt-4 p-5">
+        <div v-if="tab === 'history'" :class="cardCls" class="mt-4 p-4">
             <ul v-if="history.length" class="space-y-3">
                 <li v-for="(h, i) in history" :key="h.id ?? i" class="flex items-start gap-3 border-b border-slate-100 pb-3 last:border-0 dark:border-night-border">
                     <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rose-accent dark:bg-cyan-accent"></span>

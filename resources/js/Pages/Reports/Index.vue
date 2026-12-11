@@ -81,7 +81,7 @@ const reportCards = computed(() => cards.value.filter((c) => c.key !== 'ledger')
 <template>
     <AppLayout>
         <div>
-            <h1 class="flex items-center gap-2 text-2xl font-semibold">
+            <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100">
                 <ChartColumn class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Reports &amp; Ledger
             </h1>
             <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
@@ -93,7 +93,7 @@ const reportCards = computed(() => cards.value.filter((c) => c.key !== 'ledger')
         <Link
             v-if="ledgerCard"
             :href="ledgerCard.href"
-            class="group mt-6 flex flex-wrap items-center gap-4 rounded-xl bg-burgundy p-5 text-white shadow-sm transition hover:bg-burgundy-deep dark:bg-night-card dark:ring-1 dark:ring-night-border dark:hover:bg-night-page"
+            class="group mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-burgundy p-4 text-white shadow-sm transition hover:bg-burgundy-deep dark:bg-night-card dark:ring-1 dark:ring-night-border dark:hover:bg-night-page"
         >
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose-accent text-white shadow dark:bg-cyan-accent dark:text-night">
                 <Landmark class="h-6 w-6" />
@@ -106,13 +106,13 @@ const reportCards = computed(() => cards.value.filter((c) => c.key !== 'ledger')
         </Link>
 
         <!-- Report cards -->
-        <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <Link
                 v-for="r in reportCards"
                 :key="r.href"
                 :href="r.href"
                 :class="cardCls"
-                class="group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-rose-accent/40 hover:shadow-md dark:hover:border-cyan-accent/40"
+                class="group flex flex-col p-4 transition hover:-translate-y-0.5 hover:border-rose-accent/40 hover:shadow-md dark:hover:border-cyan-accent/40"
             >
                 <span class="flex items-start justify-between gap-3">
                     <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 text-rose-accent transition group-hover:bg-rose-accent group-hover:text-white dark:bg-night-page dark:text-cyan-accent dark:group-hover:bg-cyan-accent dark:group-hover:text-night">

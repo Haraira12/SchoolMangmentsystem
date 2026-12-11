@@ -80,12 +80,12 @@ function statusBtnCls(v, current) {
 
 <template>
     <AppLayout>
-        <Link href="/staff" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/staff" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Staff List
         </Link>
         <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-semibold">Staff Attendance</h1>
+                <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">Staff Attendance</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Mark daily attendance for every active staff member.</p>
             </div>
             <div class="flex gap-2">
@@ -95,7 +95,7 @@ function statusBtnCls(v, current) {
         </div>
 
         <!-- Summary strip -->
-        <div class="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-6">
+        <div class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
             <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card"><p class="text-xl font-bold text-emerald-600">{{ summary.present ?? 0 }}</p><p class="text-xs text-slate-500 dark:text-slate-400">Present</p></div>
             <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card"><p class="text-xl font-bold text-red-600">{{ summary.absent ?? 0 }}</p><p class="text-xs text-slate-500 dark:text-slate-400">Absent</p></div>
             <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card"><p class="text-xl font-bold text-amber-600">{{ summary.leave ?? 0 }}</p><p class="text-xs text-slate-500 dark:text-slate-400">Leave</p></div>
@@ -123,26 +123,26 @@ function statusBtnCls(v, current) {
 
         <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Staff</th>
-                        <th class="px-4 py-3 font-medium">Designation</th>
-                        <th class="px-4 py-3 font-medium">Department</th>
-                        <th class="px-4 py-3 font-medium">Attendance</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Staff</th>
+                        <th class="px-3 py-2 font-semibold">Designation</th>
+                        <th class="px-3 py-2 font-semibold">Department</th>
+                        <th class="px-3 py-2 font-semibold">Attendance</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="s in filtered" :key="s.id" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <span class="flex items-center gap-3">
                                 <img v-if="s.photo_url" :src="s.photo_url" alt="" class="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-slate-200 dark:ring-night-border" />
                                 <span v-else class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-accent text-xs font-bold uppercase text-white dark:bg-cyan-accent dark:text-night">{{ initials(s.name) }}</span>
                                 <Link :href="`/staff/${s.id}`" class="font-medium transition hover:text-rose-accent">{{ s.name }}</Link>
                             </span>
                         </td>
-                        <td class="px-4 py-2.5">{{ s.designation ?? '—' }}</td>
-                        <td class="px-4 py-2.5 capitalize">{{ s.department ?? '—' }}</td>
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">{{ s.designation ?? '—' }}</td>
+                        <td class="px-3 py-2 capitalize">{{ s.department ?? '—' }}</td>
+                        <td class="px-3 py-2">
                             <span class="flex flex-wrap items-center gap-1.5">
                                 <button v-for="st in statuses" :key="st.value" type="button" @click="marks[s.id] = st.value" :class="statusBtnCls(st.value, marks[s.id])">{{ st.label }}</button>
                                 <span v-if="!marks[s.id]" class="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500 ring-1 ring-slate-200 dark:bg-night-page dark:text-slate-400 dark:ring-night-border">Not Marked</span>

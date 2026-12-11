@@ -116,12 +116,12 @@ function close() {
 
 <template>
     <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 print:hidden" @click.self="close">
-        <div :class="cardCls" class="flex max-h-[92vh] w-full max-w-2xl flex-col p-5" data-testid="share-queue">
+        <div :class="cardCls" class="flex max-h-[92vh] w-full max-w-2xl flex-col p-4" data-testid="share-queue">
             <div class="flex items-start justify-between gap-3">
                 <h2 class="flex items-center gap-2 text-base font-semibold">
                     <Share2 class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> {{ title }}
                 </h2>
-                <button type="button" :class="iconBtnCls" title="Close queue" @click="close"><X class="h-4 w-4" /></button>
+                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close queue" @click="close"><X class="h-4 w-4" /></button>
             </div>
 
             <!-- Progress -->

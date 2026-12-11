@@ -50,8 +50,7 @@ const printLine = computed(() => [
             :filters-line="printLine"
         >
             <template #actions>
-                <Link v-if="printHref" :href="printHref" :class="btnGhost" title="Open printable ledger">
-                    <Printer class="h-4 w-4" /> Print
+                <Link v-if="printHref" :href="printHref" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Open printable ledger"><Printer class="h-4 w-4" /> Print
                 </Link>
                 <a v-if="pdfHref" :href="pdfHref" :class="btnGhost" title="Download ledger PDF">
                     <FileDown class="h-4 w-4" /> PDF
@@ -59,7 +58,7 @@ const printLine = computed(() => [
             </template>
 
             <!-- Student header -->
-            <div :class="cardCls" class="mt-5 flex flex-wrap items-start justify-between gap-3 p-4 print:mt-3 print:rounded-none print:border-slate-300 print:bg-white print:shadow-none">
+            <div :class="cardCls" class="mt-4 flex flex-wrap items-start justify-between gap-3 p-4 print:mt-3 print:rounded-none print:border-slate-300 print:bg-white print:shadow-none">
                 <div class="min-w-0">
                     <h2 class="text-lg font-semibold print:text-slate-900">{{ student.name ?? '—' }}
                         <span class="text-sm font-normal text-slate-400 print:text-slate-600">{{ student.admission_no ?? '' }}<span v-if="student.roll_no"> &bull; Roll {{ student.roll_no }}</span></span>

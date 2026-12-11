@@ -93,10 +93,10 @@ const isCancelled = (v) => (v.lifecycle_status ?? v.status) === 'cancelled'
                 </div>
 
                 <table class="mt-4 w-full border-collapse">
-                    <thead>
+                    <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                         <tr class="border-y border-slate-300 text-left text-slate-500">
-                            <th class="py-1.5 pr-2 font-medium">Fee Head</th>
-                            <th class="py-1.5 text-right font-medium">Amount</th>
+                            <th class="py-1.5 pr-2 font-semibold">Fee Head</th>
+                            <th class="py-1.5 text-right font-semibold">Amount</th>
                         </tr>
                     </thead>
                     <tbody>

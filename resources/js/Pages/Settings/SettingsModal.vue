@@ -19,8 +19,7 @@ defineEmits(['close'])
                     <h2 class="text-base font-semibold">{{ title }}</h2>
                     <p v-if="subtitle" class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ subtitle }}</p>
                 </div>
-                <button type="button" class="rounded p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-night-page" title="Close" aria-label="Close" @click="$emit('close')">
-                    <X class="h-5 w-5" />
+                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close" aria-label="Close" @click="$emit('close')"><X class="h-5 w-5" />
                 </button>
             </div>
             <div class="thin-scroll overflow-y-auto px-5 py-4">

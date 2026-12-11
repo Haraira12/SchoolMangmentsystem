@@ -80,7 +80,7 @@ function toggleStatus(branch) {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Network class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Branch Management</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Network class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Branch Management</h1>
                 <p :class="pageSubCls">Every campus keeps its own settings and data. Add as many branches as you need — switch between them from the sidebar.</p>
             </div>
             <button v-if="canCreate" type="button" :class="btnPrimary" data-testid="branch-add-btn" @click="openCreate">
@@ -88,10 +88,10 @@ function toggleStatus(branch) {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view branches, but your role does not allow changing them.</span></p>
 
-        <div class="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div class="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
             <div class="relative min-w-56 flex-1 sm:max-w-sm">
                 <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input v-model="search" type="search" placeholder="Search branch name, code, email…" :class="inputCls" class="w-full pl-9" />
@@ -101,7 +101,7 @@ function toggleStatus(branch) {
 
         <div :class="tableWrapCls">
             <table class="w-full min-w-[880px] text-left text-sm">
-                <thead class="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-night-border dark:bg-night-page dark:text-slate-400">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                     <tr>
                         <th :class="thCls">Branch</th>
                         <th :class="thCls">Contact</th>
@@ -136,8 +136,7 @@ function toggleStatus(branch) {
                         </td>
                         <td :class="tdCls">
                             <div class="flex items-center justify-end gap-1">
-                                <button v-if="canManage" type="button" :class="iconBtnCls" :title="`Edit ${b.name}`" :aria-label="`Edit ${b.name}`" @click="openEdit(b)">
-                                    <Pencil class="h-4 w-4" />
+                                <button v-if="canManage" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900" :title="`Edit ${b.name}`" :aria-label="`Edit ${b.name}`" @click="openEdit(b)"><Pencil class="h-4 w-4" />
                                 </button>
                                 <button
                                     v-if="canManage"
@@ -168,7 +167,7 @@ function toggleStatus(branch) {
             subtitle="Each branch has its own settings row; students, staff and fees stay separate per branch."
             @close="modalOpen = false"
         >
-            <form id="branch-form" class="grid gap-4 sm:grid-cols-2" @submit.prevent="submit">
+            <form id="branch-form" class="grid gap-3 sm:grid-cols-2" @submit.prevent="submit">
                 <div>
                     <label :class="labelCls" for="branch_name">Branch Name *</label>
                     <input id="branch_name" v-model="form.name" type="text" :class="inputCls" class="w-full" placeholder="e.g. Main Campus" />

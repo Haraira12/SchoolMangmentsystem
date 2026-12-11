@@ -71,7 +71,7 @@ function submit() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><School class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> School/Campus Settings</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><School class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> School/Campus Settings</h1>
                 <p :class="pageSubCls">School identity and regional defaults for {{ branch?.name ?? 'the current campus' }}<span v-if="branch?.code"> ({{ branch.code }})</span>. The name and logo appear in the header, on the login page and on printed documents.</p>
             </div>
             <button type="button" :class="btnPrimary" :disabled="!canManage || form.processing" data-testid="settings-school-save" @click="submit">
@@ -80,20 +80,20 @@ function submit() {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view these settings, but your role does not allow changing them.</span></p>
 
-        <form class="mt-5 space-y-5" @submit.prevent="submit">
+        <form class="mt-4 space-y-4" @submit.prevent="submit">
             <section :class="sectionCls">
                 <h2 :class="sectionTitleCls"><Building2 class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> School Identity</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="sm:col-span-2">
                         <label :class="labelCls" for="school_name">School Name</label>
                         <input id="school_name" v-model="form.school_name" type="text" :class="inputCls" class="w-full" :disabled="!canManage" placeholder="e.g. Bright Future School" />
                         <p :class="helpCls">Shown in the top header, on the login page and at the top of vouchers, receipts and reports.</p>
                         <p v-if="form.errors.school_name" :class="errCls">{{ form.errors.school_name }}</p>
                     </div>
-                    <div class="sm:col-span-2">
+                    <div>
                         <ImageUpload
                             label="School Logo"
                             help="PNG or JPG works best. Shown in the header and on the login page; printed documents use it unless a separate print logo is set in Print Settings."
@@ -115,7 +115,7 @@ function submit() {
                         <input id="phone" v-model="form.phone" type="tel" :class="inputCls" class="w-full" :disabled="!canManage" placeholder="03XX-XXXXXXX" />
                         <p v-if="form.errors.phone" :class="errCls">{{ form.errors.phone }}</p>
                     </div>
-                    <div>
+                    <div class="sm:col-span-2">
                         <label :class="labelCls" for="email"><Mail class="mr-1 inline h-4 w-4 text-slate-400" />School Email</label>
                         <input id="email" v-model="form.email" type="email" :class="inputCls" class="w-full" :disabled="!canManage" placeholder="info@school.edu.pk" />
                         <p v-if="form.errors.email" :class="errCls">{{ form.errors.email }}</p>
@@ -125,7 +125,7 @@ function submit() {
 
             <section :class="sectionCls">
                 <h2 :class="sectionTitleCls"><Globe class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Session &amp; Regional Defaults</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                         <label :class="labelCls" for="session"><CalendarDays class="mr-1 inline h-4 w-4 text-slate-400" />Current Session</label>
                         <input id="session" v-model="form.session" type="text" :class="inputCls" class="w-full" :disabled="!canManage" placeholder="2026-27" />

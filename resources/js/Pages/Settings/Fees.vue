@@ -53,7 +53,7 @@ function submit() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Wallet class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Fee Settings</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Wallet class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Fee Settings</h1>
                 <p :class="pageSubCls">Late-fee rules, the monthly voucher due day, currency and document number formats.</p>
             </div>
             <button type="button" :class="btnPrimary" :disabled="!canManage || form.processing" data-testid="settings-fees-save" @click="submit">
@@ -62,13 +62,13 @@ function submit() {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view fee settings, but your role does not allow changing them.</span></p>
 
-        <form class="mt-5 space-y-5" @submit.prevent="submit">
+        <form class="mt-4 space-y-4" @submit.prevent="submit">
             <section :class="sectionCls">
                 <h2 :class="sectionTitleCls"><Wallet class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Late Fee &amp; Due Day</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <div>
                         <label :class="labelCls" for="late_fee_amount">Late Fee Amount</label>
                         <input id="late_fee_amount" v-model="form.late_fee_amount" type="number" min="0" step="any" :class="inputCls" class="w-full" :disabled="!canManage" />
@@ -104,12 +104,12 @@ function submit() {
                 </p>
                 <div class="mt-4 overflow-x-auto">
                     <table class="w-full min-w-[640px] text-left text-sm">
-                        <thead class="border-b border-slate-200 text-slate-500 dark:border-night-border dark:text-slate-400">
+                        <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                             <tr>
-                                <th class="whitespace-nowrap px-3 py-2.5 font-medium">Document</th>
-                                <th class="whitespace-nowrap px-3 py-2.5 font-medium">Prefix</th>
-                                <th class="whitespace-nowrap px-3 py-2.5 font-medium">Digits</th>
-                                <th class="whitespace-nowrap px-3 py-2.5 font-medium">Example</th>
+                                <th class="whitespace-nowrap px-3 py-2.5 font-semibold">Document</th>
+                                <th class="whitespace-nowrap px-3 py-2.5 font-semibold">Prefix</th>
+                                <th class="whitespace-nowrap px-3 py-2.5 font-semibold">Digits</th>
+                                <th class="whitespace-nowrap px-3 py-2.5 font-semibold">Example</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-night-border">

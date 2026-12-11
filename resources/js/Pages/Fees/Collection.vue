@@ -76,13 +76,13 @@ const paymentStudent = (p) => studentOf(p)
 <template>
     <AppLayout>
         <div>
-            <h1 class="flex items-center gap-2 text-2xl font-semibold"><Receipt class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Fee Collection &amp; Receipt</h1>
+            <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Receipt class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Fee Collection &amp; Receipt</h1>
             <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Search a student or voucher, collect against a posted voucher, and print the receipt.</p>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
-        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
             <SummaryCard label="Collected Today" :value="fmtRs(summary.today_collected ?? 0)" :sub="summary.today_count !== undefined ? summary.today_count + ' payment(s)' : ''" tone="text-emerald-600 dark:text-emerald-400" />
             <SummaryCard :label="'Collected — ' + (summary.month_label ?? fmtMonth(summary.month))" :value="fmtRs(summary.month_collected ?? 0)" />
             <SummaryCard :label="'Pending — ' + (summary.month_label ?? fmtMonth(summary.month))" :value="fmtRs(summary.month_pending ?? 0)" tone="text-amber-600 dark:text-amber-400" />
@@ -90,21 +90,21 @@ const paymentStudent = (p) => studentOf(p)
         </div>
 
         <!-- Search -->
-        <form @submit.prevent="doSearch" class="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
+        <form @submit.prevent="doSearch" class="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
             <div class="relative min-w-64 flex-1">
                 <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input v-model="search" @input="onSearchInput" type="search" placeholder="Search student name, admission no., roll, voucher no.…" :class="inputCls" class="w-full pl-9" />
             </div>
             <button type="submit" :class="btnPrimary"><Search class="h-4 w-4" /> Search</button>
-            <Link v-if="selected || search" href="/fees/collection" :class="btnGhost"><X class="h-4 w-4" /> Clear</Link>
+            <Link v-if="selected || search" href="/fees/collection" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900"><X class="h-4 w-4" /> Clear</Link>
         </form>
 
         <!-- Search results -->
-        <div v-if="resultStudents.length || resultVouchers.length" class="mt-4 grid gap-4 lg:grid-cols-2">
+        <div v-if="resultStudents.length || resultVouchers.length" class="mt-4 grid gap-3 lg:grid-cols-2">
             <div v-if="resultStudents.length" :class="cardCls" class="overflow-hidden">
-                <h2 class="border-b border-slate-100 px-4 py-2.5 text-sm font-semibold dark:border-night-border">Students</h2>
+                <h2 class="border-b border-slate-100 px-3 py-2 text-sm font-semibold dark:border-night-border">Students</h2>
                 <Link v-for="s in resultStudents" :key="studentOf(s).id" :href="`/fees/collection?student=${studentOf(s).id}`"
-                    class="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 text-sm transition last:border-0 hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page">
+                    class="flex items-center justify-between gap-3 border-b border-slate-100 px-3 py-2 text-sm transition last:border-0 hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page">
                     <span>
                         <span class="block font-medium">{{ studentOf(s).name }}</span>
                         <span class="block text-xs text-slate-500 dark:text-slate-400">{{ studentOf(s).admission_no }} &bull; Class {{ classSection(studentOf(s)) }} &bull; Roll {{ studentOf(s).roll_no }}</span>
@@ -113,9 +113,9 @@ const paymentStudent = (p) => studentOf(p)
                 </Link>
             </div>
             <div v-if="resultVouchers.length" :class="cardCls" class="overflow-hidden">
-                <h2 class="border-b border-slate-100 px-4 py-2.5 text-sm font-semibold dark:border-night-border">Vouchers</h2>
+                <h2 class="border-b border-slate-100 px-3 py-2 text-sm font-semibold dark:border-night-border">Vouchers</h2>
                 <Link v-for="v in resultVouchers" :key="v.id" :href="`/fees/collection?voucher=${v.id}`"
-                    class="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 text-sm transition last:border-0 hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page">
+                    class="flex items-center justify-between gap-3 border-b border-slate-100 px-3 py-2 text-sm transition last:border-0 hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page">
                     <span>
                         <span class="block font-medium">{{ v.voucher_no ?? ('#' + v.id) }} — {{ studentOf(v).name }}</span>
                         <span class="block text-xs text-slate-500 dark:text-slate-400">{{ v.month_label ?? fmtMonth(v.month) }} &bull; Class {{ classSection(studentOf(v)) }} &bull; {{ labelize(lifecycle(v)) }}</span>
@@ -128,18 +128,18 @@ const paymentStudent = (p) => studentOf(p)
 
         <!-- Selected student -->
         <template v-if="selected">
-            <div :class="cardCls" class="mt-5 flex flex-wrap items-center justify-between gap-3 p-4">
+            <div :class="cardCls" class="mt-4 flex flex-wrap items-center justify-between gap-3 p-4">
                 <div>
                     <h2 class="text-lg font-semibold">{{ selected.name }}</h2>
                     <p class="text-sm text-slate-500 dark:text-slate-400">{{ selected.admission_no }} &bull; Class {{ classSection(selected) }} &bull; Roll {{ selected.roll_no }}<span v-if="selected.guardian_phone"> &bull; {{ selected.guardian_phone }}</span></p>
                 </div>
-                <Link :href="`/students/admission/students/${selected.id}`" :class="btnGhost"><Eye class="h-4 w-4" /> Student Profile</Link>
+                <Link :href="`/students/admission/students/${selected.id}`" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900"><Eye class="h-4 w-4" /> Student Profile</Link>
             </div>
 
-            <h2 class="mt-6 text-base font-semibold">Vouchers</h2>
+            <h2 class="mt-4 text-base font-semibold">Vouchers</h2>
             <div :class="tableWrapCls" class="mt-2">
                 <table class="w-full text-sm">
-                    <thead><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                    <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700"><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th :class="thCls">Voucher</th><th :class="thCls">Month</th><th :class="thCls">Due Date</th>
                         <th :class="thCls" class="text-right">Total Due</th><th :class="thCls" class="text-right">Paid</th>
                         <th :class="thCls" class="text-right">Remaining</th><th :class="thCls">Status</th><th :class="thCls" class="text-right">Actions</th>
@@ -159,8 +159,8 @@ const paymentStudent = (p) => studentOf(p)
                             </td>
                             <td :class="tdCls">
                                 <span class="flex items-center justify-end gap-1">
-                                    <Link :href="`/fees/vouchers/${v.id}`" :class="iconBtnCls" title="View voucher"><Eye class="h-4 w-4" /></Link>
-                                    <Link :href="`/fees/printing/voucher/${v.id}`" :class="iconBtnCls" title="Print voucher"><Printer class="h-4 w-4" /></Link>
+                                    <Link :href="`/fees/vouchers/${v.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="View voucher"><Eye class="h-4 w-4" /></Link>
+                                    <Link :href="`/fees/printing/voucher/${v.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print voucher"><Printer class="h-4 w-4" /></Link>
                                     <button v-if="canManage && collectible(v)" type="button" :class="btnPrimary" class="px-3 py-1.5" title="Collect payment" @click="openCollect(v)">
                                         <Receipt class="h-4 w-4" /> Collect
                                     </button>
@@ -174,14 +174,14 @@ const paymentStudent = (p) => studentOf(p)
             </div>
 
             <!-- Collect form -->
-            <form v-if="collecting && canManage" @submit.prevent="submitCollect" :class="cardCls" class="mt-4 max-w-3xl p-5">
+            <form v-if="collecting && canManage" @submit.prevent="submitCollect" :class="cardCls" class="mt-4 p-4">
                 <div class="flex items-start justify-between">
                     <h2 class="text-base font-semibold">Collect — {{ collecting.voucher_no ?? ('#' + collecting.id) }}
                         <span class="text-sm font-normal text-slate-400">{{ collecting.month_label ?? fmtMonth(collecting.month) }} &bull; remaining {{ fmtRs(collecting.remaining ?? collecting.total_due) }}</span>
                     </h2>
-                    <button type="button" :class="iconBtnCls" title="Close" @click="collecting = null"><X class="h-4 w-4" /></button>
+                    <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close" @click="collecting = null"><X class="h-4 w-4" /></button>
                 </div>
-                <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-3">
                     <div>
                         <label :class="labelCls">Amount (Rs) <span class="text-red-500">*</span></label>
                         <input v-model.number="form.amount" type="number" min="1" step="any" :max="num(collecting.remaining ?? collecting.total_due) || undefined" :class="inputCls" class="w-full" required />
@@ -201,16 +201,16 @@ const paymentStudent = (p) => studentOf(p)
                         <p v-if="form.errors.paid_at" :class="errCls">{{ form.errors.paid_at }}</p>
                     </div>
                 </div>
-                <div class="mt-5 flex gap-2">
+                <div class="mt-4 flex gap-2">
                     <button type="submit" :disabled="form.processing" :class="btnPrimary"><Receipt class="h-4 w-4" /> Receive &amp; Print Receipt</button>
                     <button type="button" :class="btnGhost" @click="collecting = null">Cancel</button>
                 </div>
             </form>
 
-            <h2 class="mt-6 text-base font-semibold">Payment History</h2>
+            <h2 class="mt-4 text-base font-semibold">Payment History</h2>
             <div :class="tableWrapCls" class="mt-2">
                 <table class="w-full text-sm">
-                    <thead><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                    <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700"><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th :class="thCls">Receipt No.</th><th :class="thCls">Voucher</th><th :class="thCls">Method</th>
                         <th :class="thCls">Date</th><th :class="thCls">Status</th><th :class="thCls" class="text-right">Amount</th><th :class="thCls" class="text-right">Actions</th>
                     </tr></thead>
@@ -227,8 +227,8 @@ const paymentStudent = (p) => studentOf(p)
                             <td :class="tdCls" class="text-right font-medium">{{ fmtRs(p.amount) }}</td>
                             <td :class="tdCls">
                                 <span class="flex items-center justify-end gap-1">
-                                    <Link v-if="p.id" :href="`/fees/collection/receipt/${p.id}`" :class="iconBtnCls" title="Print receipt"><Printer class="h-4 w-4" /></Link>
-                                    <button v-if="canManage && p.id && p.status !== 'cancelled'" type="button" :class="iconBtnDangerCls" title="Cancel payment" @click="cancelling = p"><X class="h-4 w-4" /></button>
+                                    <Link v-if="p.id" :href="`/fees/collection/receipt/${p.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print receipt"><Printer class="h-4 w-4" /></Link>
+                                    <button v-if="canManage && p.id && p.status !== 'cancelled'" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Cancel payment" @click="cancelling = p"><X class="h-4 w-4" /></button>
                                 </span>
                             </td>
                         </tr>
@@ -239,10 +239,10 @@ const paymentStudent = (p) => studentOf(p)
         </template>
 
         <!-- Recent payments -->
-        <h2 class="mt-6 text-base font-semibold">Recent Payments</h2>
+        <h2 class="mt-4 text-base font-semibold">Recent Payments</h2>
         <div :class="tableWrapCls" class="mt-2">
             <table class="w-full text-sm">
-                <thead><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700"><tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                     <th :class="thCls">Receipt No.</th><th :class="thCls">Student</th><th :class="thCls">Voucher</th>
                     <th :class="thCls">Method</th><th :class="thCls">Date</th><th :class="thCls">Status</th>
                     <th :class="thCls" class="text-right">Amount</th><th :class="thCls" class="text-right">Actions</th>
@@ -264,8 +264,8 @@ const paymentStudent = (p) => studentOf(p)
                         <td :class="tdCls" class="text-right font-medium">{{ fmtRs(p.amount) }}</td>
                         <td :class="tdCls">
                             <span class="flex items-center justify-end gap-1">
-                                <Link v-if="p.id" :href="`/fees/collection/receipt/${p.id}`" :class="iconBtnCls" title="Print receipt"><Printer class="h-4 w-4" /></Link>
-                                <button v-if="canManage && p.id && p.status !== 'cancelled'" type="button" :class="iconBtnDangerCls" title="Cancel payment" @click="cancelling = p"><X class="h-4 w-4" /></button>
+                                <Link v-if="p.id" :href="`/fees/collection/receipt/${p.id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print receipt"><Printer class="h-4 w-4" /></Link>
+                                <button v-if="canManage && p.id && p.status !== 'cancelled'" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Cancel payment" @click="cancelling = p"><X class="h-4 w-4" /></button>
                             </span>
                         </td>
                     </tr>

@@ -83,7 +83,7 @@ const overdueCls = (d) => (num(d) > 30
 
             <div :class="reportTableWrapCls">
                 <table class="w-full text-sm">
-                    <thead class="sticky top-0 bg-white dark:bg-night-card print:static print:bg-white">
+                    <thead class="sticky top-0 border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700 print:static">
                         <tr :class="theadRowCls">
                             <th :class="reportThCls">Student</th>
                             <th :class="reportThCls">Class</th>
@@ -124,7 +124,7 @@ const overdueCls = (d) => (num(d) > 30
                             </td>
                             <td :class="reportTdCls" class="print:hidden">
                                 <span class="flex justify-end">
-                                    <Link v-if="r.student_id" :href="`/reports/ledger/${r.student_id}`" :class="iconBtnCls" title="Open fee ledger"><Eye class="h-4 w-4" /></Link>
+                                    <Link v-if="r.student_id" :href="`/reports/ledger/${r.student_id}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="Open fee ledger"><Eye class="h-4 w-4" /></Link>
                                 </span>
                             </td>
                         </tr>

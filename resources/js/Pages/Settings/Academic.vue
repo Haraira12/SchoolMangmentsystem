@@ -89,17 +89,17 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
     <Head title="Academic Settings" />
     <AppLayout>
         <div>
-            <h1 class="flex items-center gap-2 text-2xl font-semibold"><GraduationCap class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Academic Settings</h1>
+            <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><GraduationCap class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Academic Settings</h1>
             <p :class="pageSubCls">Academic session, classes, sections and subjects for the current campus.</p>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view academic settings, but your role does not allow changing them.</span></p>
 
         <!-- Session -->
-        <section :class="sectionCls" class="mt-5">
+        <section :class="sectionCls" class="mt-4">
             <h2 :class="sectionTitleCls"><CalendarDays class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Academic Session</h2>
-            <form class="mt-4 grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4" @submit.prevent="saveSession">
+            <form class="mt-4 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4" @submit.prevent="saveSession">
                 <div>
                     <label :class="labelCls" for="session">Session</label>
                     <input id="session" v-model="sessionForm.session" type="text" :class="inputCls" class="w-full" :disabled="!canManage" placeholder="2026-27" />
@@ -128,7 +128,7 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
         </section>
 
         <!-- Classes & sections summary (managed in Class & Section module) -->
-        <div class="mt-5 grid items-start gap-5 lg:grid-cols-2">
+        <div class="mt-4 grid items-start gap-5 lg:grid-cols-2">
             <section :class="sectionCls">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 :class="sectionTitleCls"><Layers class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Classes</h2>
@@ -139,7 +139,7 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
                 <p :class="helpCls">{{ classes.length }} class(es) &bull; {{ totalStudents }} admitted student(s). Add, rename or remove classes from Class &amp; Section &rarr; Classes.</p>
                 <div class="mt-3 overflow-x-auto">
                     <table class="w-full min-w-[380px] text-left text-sm">
-                        <thead class="border-b border-slate-200 text-slate-500 dark:border-night-border dark:text-slate-400">
+                        <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                             <tr><th :class="thCls">Class</th><th :class="thCls">Sections</th><th :class="thCls">Students</th><th :class="thCls">Capacity</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-night-border">
@@ -165,7 +165,7 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
                 <p :class="helpCls">{{ sections.length }} section(s) &bull; {{ totalFilled }} of {{ totalCapacity }} seats filled. Capacities are managed from Class &amp; Section &rarr; Sections.</p>
                 <div class="mt-3 max-h-80 overflow-y-auto">
                     <table class="w-full min-w-[380px] text-left text-sm">
-                        <thead class="sticky top-0 border-b border-slate-200 bg-white text-slate-500 dark:border-night-border dark:bg-night-card dark:text-slate-400">
+                        <thead class="sticky top-0 border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700 print:static">
                             <tr><th :class="thCls">Class-Section</th><th :class="thCls">Capacity</th><th :class="thCls">Filled</th><th :class="thCls">Remaining</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 dark:divide-night-border">
@@ -185,7 +185,7 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
         </div>
 
         <!-- Subjects -->
-        <section :class="sectionCls" class="mt-5">
+        <section :class="sectionCls" class="mt-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 :class="sectionTitleCls"><BookOpen class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Subjects</h2>
@@ -204,7 +204,7 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
 
             <div :class="tableWrapCls">
                 <table class="w-full min-w-[560px] text-left text-sm">
-                    <thead class="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-night-border dark:bg-night-page dark:text-slate-400">
+                    <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                         <tr><th :class="thCls">Subject</th><th :class="thCls">Teachers</th><th :class="thCls">Status</th><th :class="thCls" class="text-right">Actions</th></tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-night-border">
@@ -220,11 +220,9 @@ const totalFilled = computed(() => props.sections.reduce((n, sec) => n + (Number
                                         <LoaderCircle v-if="togglingSubjectId === sub.id" class="h-4 w-4 animate-spin" />
                                         <BookOpen v-else class="h-4 w-4" />
                                     </button>
-                                    <button type="button" :class="iconBtnCls" :title="`Edit ${sub.name}`" :aria-label="`Edit ${sub.name}`" @click="openEditSubject(sub)">
-                                        <Pencil class="h-4 w-4" />
+                                    <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900" :title="`Edit ${sub.name}`" :aria-label="`Edit ${sub.name}`" @click="openEditSubject(sub)"><Pencil class="h-4 w-4" />
                                     </button>
-                                    <button type="button" :class="iconBtnDangerCls" :title="`Delete ${sub.name}`" :aria-label="`Delete ${sub.name}`" @click="deleteSubject(sub)">
-                                        <Trash2 class="h-4 w-4" />
+                                    <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" :title="`Delete ${sub.name}`" :aria-label="`Delete ${sub.name}`" @click="deleteSubject(sub)"><Trash2 class="h-4 w-4" />
                                     </button>
                                 </div>
                             </td>

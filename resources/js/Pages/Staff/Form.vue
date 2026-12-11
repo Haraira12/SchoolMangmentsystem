@@ -108,17 +108,17 @@ const err = (k) => form.errors[k]
 
 <template>
     <AppLayout>
-        <Link href="/staff" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/staff" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Staff List
         </Link>
-        <h1 class="mt-3 text-2xl font-semibold">{{ isEdit ? 'Edit Staff — ' + (staff.name ?? '') : 'Add Staff' }}</h1>
+        <h1 class="mt-3 text-xl font-semibold text-[#4C0519] dark:text-slate-100">{{ isEdit ? 'Edit Staff — ' + (staff.name ?? '') : 'Add Staff' }}</h1>
         <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Staff Code is generated automatically on save.</p>
 
-        <form @submit.prevent="submit" class="mt-5 space-y-5">
+        <form @submit.prevent="submit" class="mt-4 space-y-4">
             <!-- Personal -->
-            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+            <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
                 <h2 class="text-base font-semibold">Personal Information</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                         <label class="mb-1 block text-sm font-medium">Full Name *</label>
                         <input v-model="form.name" type="text" :class="inputCls" class="w-full" />
@@ -173,7 +173,7 @@ const err = (k) => form.errors[k]
                         <div class="flex items-center gap-3">
                             <img v-if="photoPreview" :src="photoPreview" alt="" class="h-14 w-14 rounded-full object-cover ring-1 ring-slate-200 dark:ring-night-border" />
                             <span v-else class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-night-page"><ImagePlus class="h-6 w-6" /></span>
-                            <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 dark:border-night-border dark:bg-night-card dark:text-slate-300">
+                            <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-teal-100 text-teal-700 ring-teal-300 hover:bg-teal-200 hover:text-teal-800 dark:bg-teal-950/40 dark:text-teal-400 dark:ring-teal-900">
                                 <ImagePlus class="h-4 w-4" /> {{ photoPreview ? 'Change photo' : 'Upload photo' }}
                                 <input type="file" accept="image/*" class="hidden" @change="onPhoto" />
                             </label>
@@ -184,17 +184,17 @@ const err = (k) => form.errors[k]
             </section>
 
             <!-- Degree / Qualification -->
-            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+            <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-base font-semibold">Degree / Qualification</h2>
-                    <button type="button" @click="addDegree" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 dark:border-night-border dark:bg-night-card dark:text-slate-300"><Plus class="h-4 w-4" /> Add More Degree</button>
+                    <button type="button" @click="addDegree" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-emerald-100 text-emerald-700 ring-emerald-300 hover:bg-emerald-200 hover:text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400 dark:ring-emerald-900"><Plus class="h-4 w-4" /> Add More Degree</button>
                 </div>
                 <div v-for="(d, i) in form.degrees" :key="i" class="mt-4 rounded-lg border border-slate-100 p-4 dark:border-night-border">
                     <div class="flex items-center justify-between">
                         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Degree {{ i + 1 }}</p>
-                        <button v-if="form.degrees.length > 1" type="button" @click="removeDegree(i)" class="rounded p-1 text-slate-400 transition hover:bg-red-50 hover:text-red-600" title="Remove degree"><Trash2 class="h-4 w-4" /></button>
+                        <button v-if="form.degrees.length > 1" type="button" @click="removeDegree(i)" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" title="Remove degree"><Trash2 class="h-4 w-4" /></button>
                     </div>
-                    <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         <div>
                             <label class="mb-1 block text-sm font-medium">Highest Degree / Level</label>
                             <select v-model="d.level" :class="inputCls" class="w-full">
@@ -223,9 +223,9 @@ const err = (k) => form.errors[k]
             </section>
 
             <!-- Job -->
-            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+            <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
                 <h2 class="text-base font-semibold">Job Details</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                         <label class="mb-1 block text-sm font-medium">Designation *</label>
                         <input v-if="!designations.length" v-model="form.designation" type="text" :class="inputCls" class="w-full" />
@@ -267,7 +267,7 @@ const err = (k) => form.errors[k]
             </section>
 
             <!-- Teaching assignment -->
-            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+            <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
                 <h2 class="text-base font-semibold">Teaching Assignment</h2>
                 <div class="mt-4">
                     <p class="mb-2 text-sm font-medium">Subjects</p>
@@ -276,7 +276,7 @@ const err = (k) => form.errors[k]
                     </div>
                     <p v-else class="text-sm text-slate-400">No subjects configured yet.</p>
                 </div>
-                <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                         <label class="mb-1 block text-sm font-medium">Class Teacher — Class</label>
                         <select v-model="form.class_teacher_class" :class="inputCls" class="w-full">
@@ -292,7 +292,7 @@ const err = (k) => form.errors[k]
                         </select>
                     </div>
                 </div>
-                <div class="mt-5">
+                <div class="mt-4">
                     <p class="mb-2 text-sm font-medium">Classes Taught</p>
                     <div v-if="allClassOptions.length" class="flex flex-wrap gap-2">
                         <button v-for="c in allClassOptions" :key="c" type="button" @click="toggleClassTaught(c)" :class="['rounded-full px-3 py-1.5 text-sm transition ring-1', form.classes_taught.includes(c) ? 'bg-rose-accent font-medium text-white ring-rose-accent dark:bg-cyan-accent dark:text-night dark:ring-cyan-accent' : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50 dark:bg-night-page dark:text-slate-300 dark:ring-night-border']">Class {{ c }}</button>
@@ -302,10 +302,10 @@ const err = (k) => form.errors[k]
             </section>
 
             <!-- Documents -->
-            <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+            <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
                 <h2 class="text-base font-semibold">Documents</h2>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">PDF, JPG or PNG only.</p>
-                <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-3">
                     <div>
                         <label class="mb-1 block text-sm font-medium">CNIC Copy</label>
                         <input type="file" accept=".pdf,.jpg,.jpeg,.png" :class="inputCls" class="w-full" @change="onDocs($event, 'cnic_copy')" />

@@ -63,7 +63,7 @@ function submit() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><MessageCircle class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> WhatsApp Settings</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><MessageCircle class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> WhatsApp Settings</h1>
                 <p :class="pageSubCls">Default message templates and sharing behaviour for vouchers, payment confirmations and fee reminders.</p>
             </div>
             <button type="button" :class="btnPrimary" :disabled="!canManage || form.processing" data-testid="settings-whatsapp-save" @click="submit">
@@ -72,7 +72,7 @@ function submit() {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view WhatsApp settings, but your role does not allow changing them.</span></p>
 
         <div :class="noticeInfoCls">
@@ -85,7 +85,7 @@ function submit() {
             </span>
         </div>
 
-        <form class="mt-5 space-y-5" @submit.prevent="submit">
+        <form class="mt-4 space-y-4" @submit.prevent="submit">
             <section :class="sectionCls">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 :class="sectionTitleCls"><LayoutTemplate class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Default Templates</h2>
@@ -94,7 +94,7 @@ function submit() {
                     </Link>
                 </div>
                 <p :class="helpCls">The template pre-filled when sharing. Leave on “No default” to use the built-in message text.</p>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                         <label :class="labelCls" for="voucher_template_id">Fee Voucher Template</label>
                         <select id="voucher_template_id" v-model="form.voucher_template_id" :class="inputCls" class="w-full" :disabled="!canManage">

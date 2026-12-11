@@ -68,12 +68,12 @@ const academic = [
 
 <template>
     <AppLayout>
-        <Link href="/students/admission" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/students/admission" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Pending Approvals
         </Link>
 
         <div class="mt-3">
-            <h1 class="text-2xl font-semibold">{{ registration.name }} <span class="text-base font-normal text-slate-400">{{ registration.reg_no }}</span></h1>
+            <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">{{ registration.name }} <span class="text-base font-normal text-slate-400">{{ registration.reg_no }}</span></h1>
             <p class="mt-1 flex flex-wrap items-center gap-2 text-sm">
                 <span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="statusBadge(registration.status)">{{ registration.status.replace('_', ' ') }}</span>
                 <span class="text-slate-500 dark:text-slate-400">Class {{ registration.class_applying }} &bull; {{ registration.guardian_phone }}</span>
@@ -83,11 +83,11 @@ const academic = [
             </p>
         </div>
 
-        <div class="mt-5 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-night-border">
+        <div class="mt-4 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-night-border">
             <button v-for="t in tabs" :key="t.key" @click="tab = t.key" :class="['shrink-0 rounded-t-lg px-4 py-2 text-sm font-medium transition', tab === t.key ? 'border-b-2 border-rose-accent text-rose-accent dark:border-cyan-accent dark:text-cyan-accent' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400']">{{ t.label }}</button>
         </div>
 
-        <div v-if="['personal', 'guardian', 'academic'].includes(tab)" class="mt-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div v-if="['personal', 'guardian', 'academic'].includes(tab)" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
             <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div v-for="[label, value] in (tab === 'personal' ? personal : tab === 'guardian' ? guardian : academic)" :key="label">
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">{{ label }}</dt>
@@ -98,16 +98,16 @@ const academic = [
 
         <div v-if="tab === 'documents'" class="mt-4 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Document</th>
-                        <th class="px-4 py-3 font-medium">Status</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Document</th>
+                        <th class="px-3 py-2 font-semibold">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="d in documents" :key="d.type" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5 capitalize">{{ d.type.replace('_', ' ') }}</td>
-                        <td class="px-4 py-2.5"><span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="statusBadge(d.status)">{{ d.status }}</span></td>
+                        <td class="px-3 py-2 capitalize">{{ d.type.replace('_', ' ') }}</td>
+                        <td class="px-3 py-2"><span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="statusBadge(d.status)">{{ d.status }}</span></td>
                     </tr>
                     <tr v-if="!documents.length"><td colspan="2" class="px-4 py-8 text-center text-slate-400">No documents recorded.</td></tr>
                 </tbody>
@@ -115,11 +115,11 @@ const academic = [
         </div>
 
         <!-- Admission Decision -->
-        <section v-if="registration.status === 'pending_admission'" class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+        <section v-if="registration.status === 'pending_admission'" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
             <h2 class="text-base font-semibold">Admission Decision</h2>
             <p v-if="admission_no_preview" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Admission No. (preview): <span class="font-semibold text-slate-800 dark:text-slate-100">{{ admission_no_preview }}</span> — Roll No. is assigned automatically for the chosen class &amp; section.</p>
             <p v-if="!can.admit" class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">Your role can view this application but cannot admit or reject it.</p>
-            <form v-if="can.admit" @submit.prevent="admit" class="mt-4 grid gap-4 sm:grid-cols-3">
+            <form v-if="can.admit" @submit.prevent="admit" class="mt-4 grid gap-3 sm:grid-cols-3">
                 <div>
                     <label class="mb-1 block text-sm font-medium">Class *</label>
                     <select v-model="admitForm.class" :class="inputCls" class="w-full">

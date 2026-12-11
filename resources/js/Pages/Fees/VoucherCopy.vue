@@ -104,7 +104,7 @@ const isCancelled = computed(() => (props.voucher.lifecycle_status ?? props.vouc
 
         <!-- Particulars, reference-style numbered rows -->
         <table class="mt-1.5 w-full border-collapse">
-            <thead>
+            <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                 <tr class="border-y text-left" :style="{ borderColor: accent }">
                     <th class="py-1 pr-1 font-semibold" :class="compact ? 'w-5' : 'w-8'">Sr#</th>
                     <th class="py-1 pr-1 font-semibold">Particulars</th>

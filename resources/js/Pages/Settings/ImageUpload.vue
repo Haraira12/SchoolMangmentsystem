@@ -44,8 +44,7 @@ const boxCls = () => props.shape === 'round'
                 <button type="button" :class="btnGhost" :disabled="disabled" @click="input?.click()">
                     <ImagePlus class="h-4 w-4" /> {{ previewUrl ? 'Change image' : 'Upload image' }}
                 </button>
-                <button v-if="previewUrl" type="button" :class="btnGhost" :disabled="disabled" title="Remove image" @click="emit('remove')">
-                    <Trash2 class="h-4 w-4" /> Remove
+                <button v-if="previewUrl" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" :disabled="disabled" title="Remove image" @click="emit('remove')"><Trash2 class="h-4 w-4" /> Remove
                 </button>
             </div>
             <input ref="input" type="file" accept="image/*" class="hidden" @change="onPick" />

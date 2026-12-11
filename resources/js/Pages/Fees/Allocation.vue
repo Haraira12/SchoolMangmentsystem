@@ -142,7 +142,7 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Wallet class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Student Fee Allocation</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Wallet class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Student Fee Allocation</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Assign fee structures, discount and late fee to each student — individually or in bulk.</p>
             </div>
             <button v-if="canManage" type="button" :class="btnPrimary" @click="showForm ? (showForm = false) : openBulk()">
@@ -150,16 +150,16 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
-        <div class="mt-5 grid grid-cols-3 gap-3">
+        <div class="mt-4 grid grid-cols-3 gap-3">
             <SummaryCard label="Allocated" :value="summary.allocated ?? 0" tone="text-emerald-600 dark:text-emerald-400" />
             <SummaryCard label="Unallocated" :value="summary.unallocated ?? 0" tone="text-amber-600 dark:text-amber-400" />
             <SummaryCard label="Total Students" :value="summary.total_students ?? rows.total ?? 0" />
         </div>
 
         <!-- Allocation form panel -->
-        <form v-if="showForm && canManage" @submit.prevent="submit" :class="cardCls" class="mt-4 p-5">
+        <form v-if="showForm && canManage" @submit.prevent="submit" :class="cardCls" class="mt-4 p-4">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 class="text-base font-semibold">
@@ -175,10 +175,10 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
                             @click="mode = m.k">{{ m.l }}</button>
                     </div>
                 </div>
-                <button type="button" :class="iconBtnCls" title="Close" @click="showForm = false"><X class="h-4 w-4" /></button>
+                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close" @click="showForm = false"><X class="h-4 w-4" /></button>
             </div>
 
-            <div v-if="mode === 'bulk'" class="mt-4 grid gap-4 sm:grid-cols-2 lg:max-w-xl">
+            <div v-if="mode === 'bulk'" class="mt-4 grid gap-3 sm:grid-cols-2 lg:max-w-xl">
                 <div>
                     <label :class="labelCls">Class <span class="text-red-500">*</span></label>
                     <select v-model="form.class" :class="inputCls" class="w-full" required @change="form.section = ''">
@@ -213,7 +213,7 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
                 <p v-if="form.errors.structure_ids" :class="errCls">{{ form.errors.structure_ids }}</p>
             </div>
 
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 <div>
                     <label :class="labelCls">Discount Type</label>
                     <select v-model="form.discount_type" :class="inputCls" class="w-full">
@@ -245,7 +245,7 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
                 Estimate per student: structures {{ fmtRs(estimate.sum) }}<span v-if="estimate.discount"> &minus; discount {{ fmtRs(estimate.discount) }}</span> = <strong>{{ fmtRs(estimate.total) }}</strong>.
                 Final monthly totals are calculated by the server when vouchers are generated.
             </p>
-            <div class="mt-5 flex gap-2">
+            <div class="mt-4 flex gap-2">
                 <button type="submit" :disabled="form.processing || !form.structure_ids.length" :class="btnPrimary">
                     {{ mode === 'individual' ? (editing ? 'Save Allocation' : 'Allocate') : 'Apply Allocation' }}
                 </button>
@@ -276,8 +276,8 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
 
         <div :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th v-if="canManage" :class="thCls" class="w-10"></th>
                         <th :class="thCls">Student</th><th :class="thCls">Class</th><th :class="thCls">Allocation</th>
                         <th :class="thCls">Discount</th><th :class="thCls" class="text-right">Monthly Total</th>
@@ -319,7 +319,7 @@ const structureNames = (a) => (a?.structures ?? []).map((s) => s.name ?? labeliz
                                 <button type="button" :class="iconBtnCls" :title="r.allocation ? 'Edit allocation' : 'Allocate fee'" @click="openIndividual(r)">
                                     <component :is="r.allocation ? Pencil : Plus" class="h-4 w-4" />
                                 </button>
-                                <button v-if="r.allocation" type="button" :class="iconBtnDangerCls" title="Remove allocation" @click="destroyAllocation(r)"><Trash2 class="h-4 w-4" /></button>
+                                <button v-if="r.allocation" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" title="Remove allocation" @click="destroyAllocation(r)"><Trash2 class="h-4 w-4" /></button>
                             </span>
                             <span v-else class="block text-right text-slate-400">—</span>
                         </td>

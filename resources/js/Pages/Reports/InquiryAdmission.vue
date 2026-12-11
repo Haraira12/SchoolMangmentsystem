@@ -57,16 +57,16 @@ function reset() { f.value = { from: '', to: '' }; apply() }
                 </form>
             </template>
 
-            <div class="mt-4 grid gap-4 lg:grid-cols-2 print:mt-3 print:grid-cols-2">
+            <div class="mt-4 grid gap-3 lg:grid-cols-2 print:mt-3 print:grid-cols-2">
                 <div v-for="s in sections" :key="s.key" :class="cardCls" class="overflow-hidden print:rounded-none print:border-slate-300 print:bg-white print:shadow-none">
-                    <h2 class="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 text-sm font-semibold dark:border-night-border print:border-slate-300">
+                    <h2 class="flex items-center justify-between border-b border-slate-100 px-3 py-2 text-sm font-semibold dark:border-night-border print:border-slate-300">
                         {{ s.title }}
                         <span class="text-xs font-medium text-slate-400 print:text-slate-600">Total {{ fmtNum(s.total) }}</span>
                     </h2>
                     <table class="w-full text-sm">
                         <tbody>
                             <tr v-for="(r, i) in s.rows" :key="i" class="border-t border-slate-100 first:border-0 dark:border-night-border print:border-slate-200">
-                                <td class="px-4 py-2.5 print:px-2 print:py-1.5">
+                                <td class="px-3 py-2 print:px-2 print:py-1.5">
                                     <span v-if="s.badge" :class="reportBadgeCls(s.badge(r))">{{ s.label(r) }}</span>
                                     <span v-else class="font-medium print:text-slate-900">{{ s.label(r) }}</span>
                                 </td>
@@ -76,7 +76,7 @@ function reset() { f.value = { from: '', to: '' }; apply() }
                                             :style="{ width: Math.max(num(r.count) > 0 ? 3 : 0, (num(r.count) / s.max) * 100) + '%' }"></span>
                                     </span>
                                 </td>
-                                <td class="px-4 py-2.5 text-right font-semibold tabular-nums print:px-2 print:py-1.5 print:text-slate-900">{{ fmtNum(r.count) }}</td>
+                                <td class="px-3 py-2 text-right font-semibold tabular-nums print:px-2 print:py-1.5 print:text-slate-900">{{ fmtNum(r.count) }}</td>
                             </tr>
                             <tr v-if="!s.rows.length"><td colspan="3" :class="emptyRowCls">No records in the selected date range.</td></tr>
                         </tbody>

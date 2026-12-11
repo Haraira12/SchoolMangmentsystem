@@ -82,18 +82,18 @@ function submit() {
 
 <template>
     <AppLayout>
-        <Link href="/dashboard" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/dashboard" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Dashboard
         </Link>
         <div class="mt-3">
-            <h1 class="text-2xl font-semibold">Transfer Student</h1>
+            <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">Transfer Student</h1>
             <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Move a student to another class/section — a reason is required and every transfer is recorded below.</p>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
         <!-- Transfer form -->
-        <form v-if="canManage" @submit.prevent="submit" :class="cardCls" class="mt-4 p-5">
+        <form v-if="canManage" @submit.prevent="submit" :class="cardCls" class="mt-4 p-4">
             <div class="flex flex-wrap items-end gap-3">
                 <div class="min-w-52">
                     <label class="mb-1 block text-sm font-medium">Student</label>
@@ -157,15 +157,15 @@ function submit() {
 
         <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th v-if="canManage" class="w-10 px-4 py-3"></th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Admission No.</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Roll No.</th>
-                        <th class="px-4 py-3 font-medium">Student</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Current Class</th>
-                        <th class="px-4 py-3 font-medium">Guardian</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Guardian Phone</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th v-if="canManage" class="w-10 px-3 py-2"></th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Admission No.</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Roll No.</th>
+                        <th class="px-3 py-2 font-semibold">Student</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Current Class</th>
+                        <th class="px-3 py-2 font-semibold">Guardian</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Guardian Phone</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -179,7 +179,7 @@ function submit() {
                         ]"
                         @click="canManage && pickStudent(r)"
                     >
-                        <td v-if="canManage" class="px-4 py-2.5">
+                        <td v-if="canManage" class="px-3 py-2">
                             <input
                                 type="radio"
                                 name="transfer-student"
@@ -192,12 +192,12 @@ function submit() {
                                 @change="pickStudent(r)"
                             />
                         </td>
-                        <td class="whitespace-nowrap px-4 py-2.5">{{ r.admission_no ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ r.roll_no ?? '—' }}</td>
-                        <td class="px-4 py-2.5 font-medium">{{ r.name }}</td>
-                        <td class="whitespace-nowrap px-4 py-2.5">Class {{ r.class }}-{{ r.section }}</td>
-                        <td class="px-4 py-2.5">{{ r.guardian_name ?? '—' }}</td>
-                        <td class="whitespace-nowrap px-4 py-2.5">{{ r.guardian_phone ?? '—' }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ r.admission_no ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ r.roll_no ?? '—' }}</td>
+                        <td class="px-3 py-2 font-medium">{{ r.name }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">Class {{ r.class }}-{{ r.section }}</td>
+                        <td class="px-3 py-2">{{ r.guardian_name ?? '—' }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ r.guardian_phone ?? '—' }}</td>
                     </tr>
                     <tr v-if="!students.data.length"><td :colspan="canManage ? 7 : 6" class="px-4 py-8 text-center text-slate-400">No allocated students match this search.</td></tr>
                 </tbody>
@@ -209,26 +209,26 @@ function submit() {
         <h2 class="mt-8 text-lg font-semibold">Transfer History</h2>
         <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm" data-testid="transfer-history">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Student</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Admission No.</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">From</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">To</th>
-                        <th class="px-4 py-3 font-medium">Reason</th>
-                        <th class="px-4 py-3 font-medium">Transferred By</th>
-                        <th class="min-w-36 whitespace-nowrap px-4 py-3 font-medium">Date</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Student</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Admission No.</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">From</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">To</th>
+                        <th class="px-3 py-2 font-semibold">Reason</th>
+                        <th class="px-3 py-2 font-semibold">Transferred By</th>
+                        <th class="min-w-36 whitespace-nowrap px-3 py-2 font-semibold">Date</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="h in history.data" :key="h.id" class="border-t border-slate-100 transition hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page">
-                        <td class="px-4 py-2.5 font-medium">{{ h.student ?? '—' }}</td>
-                        <td class="whitespace-nowrap px-4 py-2.5">{{ h.admission_no ?? '—' }}</td>
-                        <td class="whitespace-nowrap px-4 py-2.5">{{ h.from }}</td>
-                        <td class="whitespace-nowrap px-4 py-2.5">{{ h.to }}</td>
-                        <td class="px-4 py-2.5">{{ h.reason }}</td>
-                        <td class="px-4 py-2.5">{{ h.transferred_by ?? '—' }}</td>
-                        <td class="whitespace-nowrap px-4 py-2.5">{{ h.date }}</td>
+                        <td class="px-3 py-2 font-medium">{{ h.student ?? '—' }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ h.admission_no ?? '—' }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ h.from }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ h.to }}</td>
+                        <td class="px-3 py-2">{{ h.reason }}</td>
+                        <td class="px-3 py-2">{{ h.transferred_by ?? '—' }}</td>
+                        <td class="whitespace-nowrap px-3 py-2">{{ h.date }}</td>
                     </tr>
                     <tr v-if="!history.data.length"><td colspan="7" class="px-4 py-8 text-center text-slate-400">No transfers yet.</td></tr>
                 </tbody>

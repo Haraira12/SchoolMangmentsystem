@@ -388,7 +388,7 @@ const todayLabel = computed(() => new Date().toLocaleDateString('en-GB', { weekd
                 <p v-if="flash.error" class="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ flash.error }}</p>
             </div>
 
-            <main class="mx-auto max-w-7xl px-4 py-6 print:max-w-none print:p-0 sm:px-6">
+            <main class="mx-auto max-w-7xl px-3 py-4 print:max-w-none print:p-0 sm:px-5">
                 <Transition name="page" mode="out-in">
                     <div :key="$page.url">
                         <slot />

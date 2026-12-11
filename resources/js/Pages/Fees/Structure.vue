@@ -71,7 +71,7 @@ function destroyRow(row) {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Layers class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Fee Structure</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Layers class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Fee Structure</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Fee heads per class, amount and frequency. Allocated to students from Student Fee Allocation.</p>
             </div>
             <button v-if="canManage" type="button" :class="btnPrimary" @click="showForm ? (showForm = false) : openAdd()">
@@ -79,14 +79,14 @@ function destroyRow(row) {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
-        <form v-if="showForm && canManage" @submit.prevent="submit" :class="cardCls" class="mt-4 max-w-3xl p-5">
+        <form v-if="showForm && canManage" @submit.prevent="submit" :class="cardCls" class="mt-4 p-4">
             <div class="flex items-start justify-between">
                 <h2 class="text-base font-semibold">{{ editing ? 'Edit Fee Structure' : 'New Fee Structure' }}</h2>
-                <button type="button" :class="iconBtnCls" title="Close" @click="showForm = false"><X class="h-4 w-4" /></button>
+                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close" @click="showForm = false"><X class="h-4 w-4" /></button>
             </div>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                     <label :class="labelCls">Name <span class="text-red-500">*</span></label>
                     <input v-model="form.name" type="text" placeholder="e.g. Tuition Fee" :class="inputCls" class="w-full" required />
@@ -135,7 +135,7 @@ function destroyRow(row) {
                     <input v-model="form.is_active" type="checkbox" :class="checkCls" /> Active
                 </label>
             </div>
-            <div class="mt-5 flex gap-2">
+            <div class="mt-4 flex gap-2">
                 <button type="submit" :disabled="form.processing" :class="btnPrimary">{{ editing ? 'Save Changes' : 'Save Fee Structure' }}</button>
                 <button type="button" :class="btnGhost" @click="showForm = false">Cancel</button>
             </div>
@@ -172,8 +172,8 @@ function destroyRow(row) {
 
         <div :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th :class="thCls">Name</th><th :class="thCls">Fee Type</th><th :class="thCls">Class</th>
                         <th :class="thCls" class="text-right">Amount</th><th :class="thCls">Frequency</th><th :class="thCls">Session</th>
                         <th :class="thCls">Allocations</th><th :class="thCls">Status</th><th :class="thCls" class="text-right">Actions</th>
@@ -191,8 +191,8 @@ function destroyRow(row) {
                         <td :class="tdCls"><span :class="badgeCls(r.is_active ? 'active' : 'inactive')">{{ r.is_active ? 'Active' : 'Inactive' }}</span></td>
                         <td :class="tdCls">
                             <span v-if="canManage" class="flex items-center justify-end gap-1">
-                                <button type="button" :class="iconBtnCls" title="Edit fee structure" @click="openEdit(r)"><Pencil class="h-4 w-4" /></button>
-                                <button type="button" :class="iconBtnDangerCls" title="Delete fee structure" @click="destroyRow(r)"><Trash2 class="h-4 w-4" /></button>
+                                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900" title="Edit fee structure" @click="openEdit(r)"><Pencil class="h-4 w-4" /></button>
+                                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" title="Delete fee structure" @click="destroyRow(r)"><Trash2 class="h-4 w-4" /></button>
                             </span>
                             <span v-else class="block text-right text-slate-400">—</span>
                         </td>

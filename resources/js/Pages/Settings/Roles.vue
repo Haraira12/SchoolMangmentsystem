@@ -107,7 +107,7 @@ function deleteRole() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><ShieldCheck class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Roles &amp; Permissions</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><ShieldCheck class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Roles &amp; Permissions</h1>
                 <p :class="pageSubCls">Each role sees and can do only what its permissions allow — checked on the server for every page and action, not just hidden in the menu.</p>
             </div>
             <button v-if="canManage && !creating" type="button" :class="btnPrimary" data-testid="role-add-btn" @click="startCreate">
@@ -115,13 +115,13 @@ function deleteRole() {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
-        <p v-if="savedMsg" class="mt-4 flex gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="savedMsg" class="mt-4 flex gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
             <Check class="mt-0.5 h-4 w-4 shrink-0" /><span>{{ savedMsg }}</span>
         </p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view roles and permissions, but your role does not allow changing them.</span></p>
 
-        <div class="mt-5 grid items-start gap-5 lg:grid-cols-[300px_1fr]">
+        <div class="mt-4 grid items-start gap-5 lg:grid-cols-[300px_1fr]">
             <!-- Role list -->
             <section :class="sectionCls" class="!p-3">
                 <h2 class="px-2 pb-2 pt-1 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Roles ({{ roles.length }})</h2>
@@ -199,7 +199,7 @@ function deleteRole() {
                     <span>System role — its name is fixed and it cannot be deleted, but you can adjust its permissions below.</span>
                 </p>
 
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     <div>
                         <label :class="labelCls" for="role_label">Role Name (shown in the system)</label>
                         <input id="role_label" v-model="form.label" type="text" :class="inputCls" class="w-full" :disabled="readOnly" placeholder="e.g. Front Desk Officer" />
@@ -215,7 +215,7 @@ function deleteRole() {
                 <p v-if="form.errors.permissions" :class="errCls">{{ form.errors.permissions }}</p>
 
                 <!-- Permission matrix -->
-                <div class="mt-5 space-y-4">
+                <div class="mt-4 space-y-4">
                     <fieldset v-for="group in permission_groups" :key="group.key" class="rounded-xl border border-slate-200 p-4 dark:border-night-border">
                         <legend class="sr-only">{{ group.label }}</legend>
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -248,7 +248,7 @@ function deleteRole() {
                     <p v-if="!permission_groups.length" class="py-8 text-center text-sm text-slate-400">No permissions were provided by the server.</p>
                 </div>
 
-                <div v-if="canManage && !isSuperAdmin" class="mt-5 flex justify-end gap-2">
+                <div v-if="canManage && !isSuperAdmin" class="mt-4 flex justify-end gap-2">
                     <button v-if="creating" type="button" :class="btnGhost" @click="cancelCreate">Cancel</button>
                     <button type="submit" :class="btnPrimary" :disabled="form.processing">
                         <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" /><Save v-else class="h-4 w-4" />

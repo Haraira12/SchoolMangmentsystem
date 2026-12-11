@@ -42,7 +42,7 @@ function submit() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Bell class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Notification Settings</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Bell class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Notification Settings</h1>
                 <p :class="pageSubCls">Choose which reminders and share prompts the system shows your staff.</p>
             </div>
             <button type="button" :class="btnPrimary" :disabled="!canManage || form.processing" data-testid="settings-notifications-save" @click="submit">
@@ -51,7 +51,7 @@ function submit() {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view notification settings, but your role does not allow changing them.</span></p>
 
         <div :class="noticeInfoCls">
@@ -63,7 +63,7 @@ function submit() {
             </span>
         </div>
 
-        <form class="mt-5" @submit.prevent="submit">
+        <form class="mt-4" @submit.prevent="submit">
             <section :class="sectionCls">
                 <h2 :class="sectionTitleCls"><Bell class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Reminders &amp; Prompts</h2>
                 <div class="mt-2 divide-y divide-slate-100 dark:divide-night-border">
@@ -114,7 +114,7 @@ function submit() {
                 </div>
             </section>
 
-            <div class="mt-5 flex justify-end">
+            <div class="mt-4 flex justify-end">
                 <button type="submit" :class="btnPrimary" :disabled="!canManage || form.processing">
                     <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" /><Save v-else class="h-4 w-4" />
                     {{ form.processing ? 'Saving…' : 'Save Settings' }}

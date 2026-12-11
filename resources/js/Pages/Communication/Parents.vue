@@ -139,21 +139,21 @@ const scopes = [
 <template>
     <AppLayout>
         <div>
-            <h1 class="flex items-center gap-2 text-2xl font-semibold"><Users class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Parent Communication</h1>
+            <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Users class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Parent Communication</h1>
             <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Message parents individually, class-wise, section-wise or all at once — shared one by one via your device share sheet.</p>
         </div>
 
         <p v-if="notice" :class="noticeCls(notice.kind)">{{ notice.msg }}</p>
 
-        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             <SummaryCard label="Total Parents" :value="summary.total_parents ?? students.length" />
             <SummaryCard label="Shares Today" :value="summary.shares_today ?? 0" tone="text-emerald-600 dark:text-emerald-400" />
             <SummaryCard label="Shares This Month" :value="summary.shares_this_month ?? 0" />
         </div>
 
-        <div class="mt-5 grid items-start gap-4 lg:grid-cols-5">
+        <div class="mt-4 grid items-start gap-3 lg:grid-cols-5">
             <!-- Compose -->
-            <div :class="cardCls" class="p-5 lg:col-span-2">
+            <div :class="cardCls" class="p-4 lg:col-span-2">
                 <h2 class="flex items-center gap-2 text-base font-semibold"><MessageCircle class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Compose Message</h2>
                 <div class="mt-4">
                     <label :class="labelCls">Template</label>
@@ -184,7 +184,7 @@ const scopes = [
                     </p>
                 </div>
 
-                <button type="button" :class="btnPrimary" class="mt-5 w-full justify-center"
+                <button type="button" :class="btnPrimary" class="mt-4 w-full justify-center"
                     :disabled="!canManage || !body.trim() || !selectedStudents.length"
                     data-testid="parents-share-btn" @click="openQueue">
                     <Share2 class="h-4 w-4" /> Share to Selected ({{ selectedStudents.length }})
@@ -193,7 +193,7 @@ const scopes = [
             </div>
 
             <!-- Recipients -->
-            <div :class="cardCls" class="p-5 lg:col-span-3">
+            <div :class="cardCls" class="p-4 lg:col-span-3">
                 <h2 class="flex items-center gap-2 text-base font-semibold"><Users class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Recipients</h2>
 
                 <div class="mt-4 flex flex-wrap gap-1.5">

@@ -78,12 +78,12 @@ function destroyRow(row) {
 
 <template>
     <AppLayout>
-        <Link href="/dashboard" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/dashboard" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Dashboard
         </Link>
         <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-semibold">Sections</h1>
+                <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">Sections</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Every section with its class teacher, capacity and strength.</p>
             </div>
             <button v-if="canManage" type="button" :class="btnPrimary" @click="showAdd = !showAdd">
@@ -91,12 +91,12 @@ function destroyRow(row) {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
 
         <!-- Add section form -->
-        <form v-if="showAdd && canManage" @submit.prevent="submitAdd" :class="cardCls" class="mt-4 max-w-2xl p-5">
+        <form v-if="showAdd && canManage" @submit.prevent="submitAdd" :class="cardCls" class="mt-4 p-4">
             <h2 class="text-base font-semibold">New Section</h2>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
                     <label class="mb-1 block text-sm font-medium">Class <span class="text-red-500">*</span></label>
                     <select v-model="addForm.class" :class="inputCls" class="w-full" required>
@@ -124,16 +124,16 @@ function destroyRow(row) {
                     <p v-if="addForm.errors.class_teacher_staff_id" class="mt-1 text-xs text-red-600">{{ addForm.errors.class_teacher_staff_id }}</p>
                 </div>
             </div>
-            <div class="mt-5 flex gap-2">
+            <div class="mt-4 flex gap-2">
                 <button type="submit" :disabled="addForm.processing" :class="btnPrimary">Save Section</button>
                 <button type="button" :class="btnGhost" @click="showAdd = false">Cancel</button>
             </div>
         </form>
 
         <!-- Edit section form -->
-        <form v-if="editing && canManage" @submit.prevent="submitEdit" :class="cardCls" class="mt-4 max-w-xl p-5">
+        <form v-if="editing && canManage" @submit.prevent="submitEdit" :class="cardCls" class="mt-4 max-w-xl p-4">
             <h2 class="text-base font-semibold">Edit Section {{ editing.class }}-{{ editing.section }}</h2>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
                     <label class="mb-1 block text-sm font-medium">Capacity <span class="text-red-500">*</span></label>
                     <input v-model.number="editForm.capacity" type="number" min="1" max="999" :class="inputCls" class="w-full" required />
@@ -149,13 +149,13 @@ function destroyRow(row) {
                     <p v-if="editForm.errors.class_teacher_staff_id" class="mt-1 text-xs text-red-600">{{ editForm.errors.class_teacher_staff_id }}</p>
                 </div>
             </div>
-            <div class="mt-5 flex gap-2">
+            <div class="mt-4 flex gap-2">
                 <button type="submit" :disabled="editForm.processing" :class="btnPrimary">Save</button>
                 <button type="button" :class="btnGhost" @click="editing = null">Cancel</button>
             </div>
         </form>
 
-        <div class="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div class="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
             <select v-model="classFilter" :class="inputCls">
                 <option value="">All classes</option>
                 <option v-for="c in classOptions" :key="c" :value="c">Class {{ c }}</option>
@@ -168,32 +168,32 @@ function destroyRow(row) {
 
         <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Class</th>
-                        <th class="px-4 py-3 font-medium">Section</th>
-                        <th class="px-4 py-3 font-medium">Class Teacher</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Capacity</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Filled</th>
-                        <th class="whitespace-nowrap px-4 py-3 font-medium">Remaining</th>
-                        <th class="px-4 py-3 text-right font-medium">Actions</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Class</th>
+                        <th class="px-3 py-2 font-semibold">Section</th>
+                        <th class="px-3 py-2 font-semibold">Class Teacher</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Capacity</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Filled</th>
+                        <th class="whitespace-nowrap px-3 py-2 font-semibold">Remaining</th>
+                        <th class="px-3 py-2 text-right font-semibold">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="r in rows.data" :key="r.id" class="border-t border-slate-100 transition hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page">
-                        <td class="whitespace-nowrap px-4 py-2.5 font-medium">Class {{ r.class }}</td>
-                        <td class="px-4 py-2.5 font-medium">{{ r.section }}</td>
-                        <td class="px-4 py-2.5">{{ r.class_teacher }}</td>
-                        <td class="px-4 py-2.5">{{ r.capacity }}</td>
-                        <td class="px-4 py-2.5">{{ r.filled }}</td>
-                        <td class="px-4 py-2.5">
+                        <td class="whitespace-nowrap px-3 py-2 font-medium">Class {{ r.class }}</td>
+                        <td class="px-3 py-2 font-medium">{{ r.section }}</td>
+                        <td class="px-3 py-2">{{ r.class_teacher }}</td>
+                        <td class="px-3 py-2">{{ r.capacity }}</td>
+                        <td class="px-3 py-2">{{ r.filled }}</td>
+                        <td class="px-3 py-2">
                             <span :class="r.remaining === 0 ? 'font-medium text-red-600 dark:text-red-400' : ''">{{ r.remaining }}</span>
                         </td>
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <span class="flex items-center justify-end gap-1">
-                                <Link :href="`/classes/strength/${encodeURIComponent(r.class)}/${encodeURIComponent(r.section)}`" :class="iconBtnCls" title="View students"><Eye class="h-4 w-4" /></Link>
-                                <button v-if="canManage" type="button" :class="iconBtnCls" title="Edit section" @click="openEdit(r)"><Pencil class="h-4 w-4" /></button>
-                                <button v-if="canManage" type="button" :class="iconBtnDangerCls" title="Delete section" @click="destroyRow(r)"><Trash2 class="h-4 w-4" /></button>
+                                <Link :href="`/classes/strength/${encodeURIComponent(r.class)}/${encodeURIComponent(r.section)}`" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="View students"><Eye class="h-4 w-4" /></Link>
+                                <button v-if="canManage" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900" title="Edit section" @click="openEdit(r)"><Pencil class="h-4 w-4" /></button>
+                                <button v-if="canManage" type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900" title="Delete section" @click="destroyRow(r)"><Trash2 class="h-4 w-4" /></button>
                             </span>
                         </td>
                     </tr>

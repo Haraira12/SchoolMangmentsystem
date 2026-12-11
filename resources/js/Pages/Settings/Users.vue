@@ -140,7 +140,7 @@ function toggleStatus(user) {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><UserCog class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Users</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><UserCog class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Users</h1>
                 <p :class="pageSubCls">Login accounts for staff. Each user gets one role (what they can do) and one branch (whose data they see).</p>
             </div>
             <button v-if="canManage" type="button" :class="btnPrimary" data-testid="user-add-btn" @click="openCreate">
@@ -148,7 +148,7 @@ function toggleStatus(user) {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view users, but your role does not allow managing them.</span></p>
         <p v-else-if="!canManageAll" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You manage users of your own branch only. Branch assignment is fixed by the server.</span></p>
 
@@ -175,7 +175,7 @@ function toggleStatus(user) {
 
         <div :class="tableWrapCls">
             <table class="w-full min-w-[920px] text-left text-sm">
-                <thead class="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-night-border dark:bg-night-page dark:text-slate-400">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
                     <tr>
                         <th :class="thCls">User</th>
                         <th :class="thCls">Role</th>
@@ -208,15 +208,14 @@ function toggleStatus(user) {
                         </td>
                         <td :class="tdCls">
                             <div v-if="canManage" class="flex items-center justify-end gap-1">
-                                <button type="button" :class="iconBtnCls" :title="`Edit ${u.name}`" :aria-label="`Edit ${u.name}`" @click="openEdit(u)">
-                                    <Pencil class="h-4 w-4" />
+                                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900" :title="`Edit ${u.name}`" :aria-label="`Edit ${u.name}`" @click="openEdit(u)"><Pencil class="h-4 w-4" />
                                 </button>
-                                <button type="button" :class="iconBtnCls" :title="`Reset password for ${u.name}`" :aria-label="`Reset password for ${u.name}`" @click="openReset(u)">
+                                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" :title="`Reset password for ${u.name}`" :aria-label="`Reset password for ${u.name}`" @click="openReset(u)">
                                     <KeyRound class="h-4 w-4" />
                                 </button>
                                 <button
                                     type="button"
-                                    :class="iconBtnCls"
+                                    class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900"
                                     :disabled="isSelf(u) || togglingId === u.id"
                                     :title="isSelf(u) ? 'You cannot deactivate your own account' : (truthy(u.is_active) ? `Deactivate ${u.name}` : `Activate ${u.name}`)"
                                     :aria-label="truthy(u.is_active) ? `Deactivate ${u.name}` : `Activate ${u.name}`"
@@ -243,8 +242,8 @@ function toggleStatus(user) {
             :subtitle="editing ? 'Role and branch decide what this user can see and do.' : 'The user signs in with this email and password.'"
             @close="modalOpen = false"
         >
-            <form id="user-form" class="grid gap-4 sm:grid-cols-2" @submit.prevent="submit">
-                <div class="sm:col-span-2">
+            <form id="user-form" class="grid gap-3 sm:grid-cols-2" @submit.prevent="submit">
+                <div>
                     <ImageUpload
                         label="Profile Photo"
                         shape="round"

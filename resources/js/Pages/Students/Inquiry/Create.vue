@@ -35,14 +35,14 @@ function submit() {
 
 <template>
     <AppLayout>
-        <Link href="/students/inquiry" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/students/inquiry" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Inquiry
         </Link>
-        <h1 class="mt-3 text-2xl font-semibold">{{ isEdit ? 'Edit Inquiry — ' + inquiry.enquiry_no : 'New Inquiry' }}</h1>
+        <h1 class="mt-3 text-xl font-semibold text-[#4C0519] dark:text-slate-100">{{ isEdit ? 'Edit Inquiry — ' + inquiry.enquiry_no : 'New Inquiry' }}</h1>
         <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Enquiry No. is generated automatically on save.</p>
 
-        <form @submit.prevent="submit" class="mt-5 max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
-            <div class="grid gap-4 sm:grid-cols-2">
+        <form @submit.prevent="submit" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
                     <label class="mb-1 block text-sm font-medium">Student Name *</label>
                     <input v-model="form.student_name" type="text" :class="inputCls" class="w-full" />
@@ -110,7 +110,7 @@ function submit() {
                     <textarea v-model="form.remarks" rows="3" :class="inputCls" class="w-full"></textarea>
                 </div>
             </div>
-            <div class="mt-6 flex gap-2">
+            <div class="mt-4 flex gap-2">
                 <button type="submit" :disabled="form.processing" :class="btnPrimary">{{ isEdit ? 'Save Changes' : 'Save Inquiry' }}</button>
                 <Link href="/students/inquiry" :class="btnGhost">Cancel</Link>
             </div>

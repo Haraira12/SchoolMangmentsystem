@@ -110,13 +110,13 @@ function sharePreview() {
 <template>
     <AppLayout>
         <div>
-            <h1 class="flex items-center gap-2 text-2xl font-semibold"><History class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Message History</h1>
+            <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><History class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Message History</h1>
             <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Every voucher, receipt and parent message shared from this system. “Shared” means the share was initiated — delivery depends on the sending app.</p>
         </div>
 
         <p v-if="notice" :class="noticeCls(notice.kind)">{{ notice.msg }}</p>
 
-        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             <SummaryCard label="Total Shares" :value="summary.total_shares ?? logs.total ?? 0" />
             <SummaryCard label="Shares Today" :value="summary.shares_today ?? 0" tone="text-emerald-600 dark:text-emerald-400" />
             <SummaryCard label="Shares This Month" :value="summary.shares_this_month ?? 0" />
@@ -137,14 +137,14 @@ function sharePreview() {
                 <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input v-model="f.search" @input="onSearch" type="search" placeholder="Search student, guardian, phone, reference…" :class="inputCls" class="w-full pl-9" />
             </div>
-            <button v-if="hasFilters" type="button" :class="btnGhost" @click="clearFilters"><X class="h-4 w-4" /> Clear</button>
+            <button v-if="hasFilters" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" @click="clearFilters"><X class="h-4 w-4" /> Clear</button>
             <span class="ml-auto text-xs text-slate-500 dark:text-slate-400">{{ logs.total }} share{{ logs.total === 1 ? '' : 's' }}<span v-if="logs.last_page > 1"> &bull; page {{ logs.current_page }} of {{ logs.last_page }}</span></span>
         </div>
 
         <div :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
                         <th :class="thCls">Date / Time</th><th :class="thCls">Student</th><th :class="thCls">Guardian</th>
                         <th :class="thCls">Type</th><th :class="thCls">Reference</th><th :class="thCls">Shared By</th>
                         <th :class="thCls">Status</th><th :class="thCls" class="text-right">Actions</th>
@@ -164,7 +164,7 @@ function sharePreview() {
                         <td :class="tdCls"><span :class="typeBadgeCls('shared')">{{ labelize(log.status ?? 'shared') }}</span></td>
                         <td :class="tdCls">
                             <span class="flex items-center justify-end gap-1">
-                                <button type="button" :class="iconBtnCls" title="View message" @click="previewing = log"><Eye class="h-4 w-4" /></button>
+                                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="View message" @click="previewing = log"><Eye class="h-4 w-4" /></button>
                                 <button type="button" :class="iconBtnCls" :disabled="!canManage || preparingId !== null"
                                     :title="canManage ? 'Share again' : 'No permission to share'"
                                     data-testid="reshare-btn" @click="run(shareItem(log))">
@@ -183,14 +183,14 @@ function sharePreview() {
 
         <!-- Full message preview -->
         <div v-if="previewing" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 print:hidden" @click.self="previewing = null">
-            <div :class="cardCls" class="w-full max-w-lg p-5">
+            <div :class="cardCls" class="w-full max-w-lg p-4">
                 <div class="flex items-start justify-between gap-3">
                     <h2 class="flex items-center gap-2 text-base font-semibold">
                         Message
                         <span :class="typeBadgeCls(previewing.type)">{{ typeLabel(previewing.type) }}</span>
                         <span :class="typeBadgeCls('shared')">{{ labelize(previewing.status ?? 'shared') }}</span>
                     </h2>
-                    <button type="button" :class="iconBtnCls" title="Close" @click="previewing = null"><X class="h-4 w-4" /></button>
+                    <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close" @click="previewing = null"><X class="h-4 w-4" /></button>
                 </div>
                 <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     {{ sharedLabel(previewing) }} &bull; {{ previewing.student_name }} &bull; {{ previewing.guardian_name }}

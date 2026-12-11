@@ -57,23 +57,21 @@ function printPage() {
 
         <!-- Screen header -->
         <div class="print:hidden">
-            <Link :href="backHref" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400 dark:hover:text-cyan-accent">
+            <Link :href="backHref" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300 dark:hover:text-cyan-accent">
                 <ArrowLeft class="h-4 w-4" /> {{ backLabel }}
             </Link>
             <div class="mt-2 flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0">
-                    <h1 class="flex items-center gap-2 text-2xl font-semibold">
+                    <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100">
                         <component :is="icon" v-if="icon" class="h-6 w-6 shrink-0 text-rose-accent dark:text-cyan-accent" />
                         {{ title }}
                     </h1>
                     <p v-if="description" class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{{ description }}</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button v-if="showPrint" type="button" :class="btnGhost" title="Print this report" @click="printPage">
-                        <Printer class="h-4 w-4" /> Print
+                    <button v-if="showPrint" type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-violet-100 text-violet-700 ring-violet-300 hover:bg-violet-200 hover:text-violet-800 dark:bg-violet-950/40 dark:text-violet-400 dark:ring-violet-900" title="Print this report" @click="printPage"><Printer class="h-4 w-4" /> Print
                     </button>
-                    <a v-if="showExports && exportUrls?.csv" :href="exportUrls.csv" :class="btnGhost" title="Download CSV">
-                        <Download class="h-4 w-4" /> CSV
+                    <a v-if="showExports && exportUrls?.csv" :href="exportUrls.csv" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-teal-100 text-teal-700 ring-teal-300 hover:bg-teal-200 hover:text-teal-800 dark:bg-teal-950/40 dark:text-teal-400 dark:ring-teal-900" title="Download CSV"><Download class="h-4 w-4" /> CSV
                     </a>
                     <a v-if="showExports && exportUrls?.pdf" :href="exportUrls.pdf" :class="btnGhost" title="Download PDF">
                         <FileDown class="h-4 w-4" /> PDF
@@ -89,7 +87,7 @@ function printPage() {
         </div>
 
         <!-- Summary cards -->
-        <div v-if="cards.length" class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 print:mt-3 print:grid-cols-4">
+        <div v-if="cards.length" class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 print:mt-3 print:grid-cols-4">
             <div v-for="c in cards" :key="c.label" :class="cardCls" class="p-4 print:rounded-none print:border-slate-300 print:bg-white print:shadow-none">
                 <p class="truncate text-xl font-bold print:text-slate-900" :class="c.tone" :title="String(c.value)">{{ c.value }}</p>
                 <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400 print:text-slate-600">{{ c.label }}<span v-if="c.sub"> &bull; {{ c.sub }}</span></p>
@@ -117,7 +115,7 @@ function printPage() {
         <slot />
 
         <!-- Print-only footer / signature from Print Settings -->
-        <div v-if="ps?.footer_text || ps?.signature_url" class="mt-6 hidden print:block">
+        <div v-if="ps?.footer_text || ps?.signature_url" class="mt-4 hidden print:block">
             <p v-if="ps?.footer_text" class="text-xs text-slate-500">{{ ps.footer_text }}</p>
             <div v-if="ps?.signature_url" class="ml-auto mt-8 w-56 text-center">
                 <img :src="ps.signature_url" alt="" class="mx-auto mb-1 h-10 object-contain" />

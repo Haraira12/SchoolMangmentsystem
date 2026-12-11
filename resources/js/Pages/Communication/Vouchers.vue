@@ -113,7 +113,7 @@ function sharePreview() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Bell class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> WhatsApp Voucher Notifications</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Bell class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> WhatsApp Voucher Notifications</h1>
                 <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Share posted fee vouchers with parents via your device share sheet — voucher PDF attached, no provider needed.</p>
             </div>
             <button type="button" :class="btnPrimary" :disabled="!canManage || !queueItems.length" data-testid="share-selected-btn" @click="queueOpen = true">
@@ -124,7 +124,7 @@ function sharePreview() {
         <p v-if="notice" :class="noticeCls(notice.kind)">{{ notice.msg }}</p>
         <p v-if="template" class="mt-3 text-xs text-slate-500 dark:text-slate-400">Message template: <span class="font-medium text-slate-700 dark:text-slate-200">{{ template.name }}</span></p>
 
-        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             <SummaryCard label="Posted Vouchers" :value="summary.posted_vouchers ?? vouchers.total ?? 0" />
             <SummaryCard label="Shares Today" :value="summary.shares_today ?? 0" tone="text-emerald-600 dark:text-emerald-400" />
             <SummaryCard label="Shares This Month" :value="summary.shares_this_month ?? 0" />
@@ -157,9 +157,9 @@ function sharePreview() {
 
         <div :class="tableWrapCls">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="w-10 px-4 py-3">
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="w-10 px-3 py-2">
                             <input type="checkbox" :checked="allPageSelected" :disabled="!canManage" :class="checkCls" title="Select all on this page" @change="toggleAll" />
                         </th>
                         <th :class="thCls">Voucher</th><th :class="thCls">Student</th><th :class="thCls">Guardian</th>
@@ -173,7 +173,7 @@ function sharePreview() {
                     <tr v-for="v in vouchers.data" :key="v.id"
                         class="border-t border-slate-100 transition hover:bg-rose-50/50 dark:border-night-border dark:hover:bg-night-page"
                         :class="selected.includes(v.id) ? 'bg-rose-50/70 dark:bg-night-page' : ''">
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <input type="checkbox" :checked="selected.includes(v.id)" :disabled="!canManage" :class="checkCls" @change="toggleOne(v.id, $event)" />
                         </td>
                         <td :class="tdCls" class="whitespace-nowrap font-medium">{{ v.voucher_no ?? ('#' + v.id) }}</td>
@@ -193,7 +193,7 @@ function sharePreview() {
                         <td :class="tdCls"><span :class="badgeCls(v.status)">{{ labelize(v.status) }}</span></td>
                         <td :class="tdCls">
                             <span class="flex items-center justify-end gap-1">
-                                <button type="button" :class="iconBtnCls" title="Preview message" @click="previewing = v"><Eye class="h-4 w-4" /></button>
+                                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-sky-100 text-sky-700 ring-sky-300 hover:bg-sky-200 hover:text-sky-800 dark:bg-sky-950/40 dark:text-sky-400 dark:ring-sky-900" title="Preview message" @click="previewing = v"><Eye class="h-4 w-4" /></button>
                                 <button type="button" :class="iconBtnCls" :disabled="!canManage || preparingId !== null"
                                     :title="canManage ? 'Share voucher PDF' : 'No permission to share'"
                                     data-testid="share-voucher-btn" @click="run(shareItem(v))">
@@ -212,10 +212,10 @@ function sharePreview() {
 
         <!-- Message preview -->
         <div v-if="previewing" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 print:hidden" @click.self="previewing = null">
-            <div :class="cardCls" class="w-full max-w-lg p-5">
+            <div :class="cardCls" class="w-full max-w-lg p-4">
                 <div class="flex items-start justify-between gap-3">
                     <h2 class="text-base font-semibold">Message Preview</h2>
-                    <button type="button" :class="iconBtnCls" title="Close" @click="previewing = null"><X class="h-4 w-4" /></button>
+                    <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close" @click="previewing = null"><X class="h-4 w-4" /></button>
                 </div>
                 <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     {{ previewing.voucher_no }} &bull; {{ previewing.student?.name }} &bull; {{ previewing.student?.guardian_name }}

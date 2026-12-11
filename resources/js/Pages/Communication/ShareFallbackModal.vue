@@ -26,12 +26,12 @@ async function copyAgain() {
 
 <template>
     <div v-if="show && data" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4 print:hidden" @click.self="emit('close')">
-        <div :class="cardCls" class="max-h-[90vh] w-full max-w-lg overflow-y-auto p-5" data-testid="share-fallback-modal">
+        <div :class="cardCls" class="max-h-[90vh] w-full max-w-lg overflow-y-auto p-4" data-testid="share-fallback-modal">
             <div class="flex items-start justify-between gap-3">
                 <h2 class="flex items-center gap-2 text-base font-semibold">
                     <MessageCircle class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Send Manually
                 </h2>
-                <button type="button" :class="iconBtnCls" title="Close without marking as shared" @click="emit('close')"><X class="h-4 w-4" /></button>
+                <button type="button" class="rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900" title="Close without marking as shared" @click="emit('close')"><X class="h-4 w-4" /></button>
             </div>
 
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -53,17 +53,15 @@ async function copyAgain() {
             <textarea :value="data.text" rows="6" readonly :class="inputCls" class="mt-3 w-full" data-testid="fallback-message"></textarea>
 
             <div class="mt-3 flex flex-wrap gap-2">
-                <button type="button" :class="btnGhost" @click="copyAgain">
-                    <Check v-if="copiedNow" class="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <button type="button" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-emerald-100 text-emerald-700 ring-emerald-300 hover:bg-emerald-200 hover:text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400 dark:ring-emerald-900" @click="copyAgain"><Check v-if="copiedNow" class="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                     <Copy v-else class="h-4 w-4" />
                     {{ copiedNow ? 'Message Copied' : 'Copy Message' }}
                 </button>
-                <a v-if="data.blobUrl" :href="data.blobUrl" :download="data.filename" :class="btnGhost">
-                    <Download class="h-4 w-4" /> Download PDF Again
+                <a v-if="data.blobUrl" :href="data.blobUrl" :download="data.filename" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-teal-100 text-teal-700 ring-teal-300 hover:bg-teal-200 hover:text-teal-800 dark:bg-teal-950/40 dark:text-teal-400 dark:ring-teal-900"><Download class="h-4 w-4" /> Download PDF Again
                 </a>
             </div>
 
-            <div class="mt-5 flex flex-wrap justify-end gap-2">
+            <div class="mt-4 flex flex-wrap justify-end gap-2">
                 <button type="button" :class="btnGhost" :disabled="processing" @click="emit('close')">Close Without Marking</button>
                 <button type="button" :class="btnPrimary" :disabled="processing" data-testid="fallback-done-btn" @click="emit('done')">
                     <LoaderCircle v-if="processing" class="h-4 w-4 animate-spin" />

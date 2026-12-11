@@ -16,10 +16,10 @@ const inputCls = 'w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-3
 
 <template>
     <AppLayout>
-        <h1 class="text-2xl font-semibold">Change Password</h1>
+        <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">Change Password</h1>
         <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Use at least 8 characters. You will stay signed in after changing it.</p>
 
-        <div class="mt-6 max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div class="mt-4 max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
             <form @submit.prevent="form.put('/profile/password', { onSuccess: () => form.reset() })" class="space-y-4">
                 <div v-for="(field, key) in { current: ['current_password', 'Current password'], next: ['password', 'New password'], confirm: ['password_confirmation', 'Confirm new password'] }" :key="key">
                     <label :for="field[0]" class="mb-1.5 block text-sm font-medium">{{ field[1] }}</label>

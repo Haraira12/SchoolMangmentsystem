@@ -36,7 +36,7 @@ function printPage() { window.print() }
     <AppLayout>
         <!-- Screen controls -->
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
-            <Link :href="backHref" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400 dark:hover:text-cyan-accent">
+            <Link :href="backHref" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300 dark:hover:text-cyan-accent">
                 <ArrowLeft class="h-4 w-4" /> Back to Fee Ledger
             </Link>
             <span class="flex gap-2">

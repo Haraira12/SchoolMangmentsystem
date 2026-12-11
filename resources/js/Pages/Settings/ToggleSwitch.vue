@@ -9,7 +9,7 @@ defineEmits(['update:modelValue'])
 </script>
 
 <template>
-    <div class="flex items-start justify-between gap-4 py-1">
+    <div class="flex items-start justify-between gap-3 py-1">
         <div class="min-w-0">
             <p v-if="label" class="text-sm font-medium">{{ label }}</p>
             <p v-if="description" class="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ description }}</p>

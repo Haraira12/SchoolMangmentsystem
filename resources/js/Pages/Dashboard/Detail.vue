@@ -63,28 +63,28 @@ const inputCls = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm 
 
 <template>
     <AppLayout>
-        <Link href="/dashboard" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/dashboard" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Dashboard
         </Link>
 
-        <h1 class="mt-3 text-2xl font-semibold">{{ title }}</h1>
+        <h1 class="mt-3 text-xl font-semibold text-[#4C0519] dark:text-slate-100">{{ title }}</h1>
         <p v-if="month_label" class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{{ month_label }}</p>
 
         <!-- Summary on top -->
-        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
             <Link
                 v-for="item in summary"
                 :key="item.label"
                 :href="item.url"
                 class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card"
             >
-                <p class="text-xl font-bold leading-tight sm:text-2xl">{{ item.value }}</p>
+                <p class="text-xl font-bold leading-tight sm:text-xl">{{ item.value }}</p>
                 <p class="mt-0.5 text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">{{ item.label }}</p>
             </Link>
         </div>
 
         <!-- Filters -->
-        <div class="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div class="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-night-border dark:bg-night-card">
             <div class="relative min-w-52 flex-1">
                 <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input v-model="form.search" @input="onSearchInput" type="search" placeholder="Search…" :class="inputCls" class="w-full pl-9" />
@@ -135,30 +135,30 @@ const inputCls = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm 
         <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <!-- Students -->
             <table v-if="type === 'students'" class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Student</th>
-                        <th class="px-4 py-3 font-medium">Class</th>
-                        <th class="px-4 py-3 font-medium">Roll No.</th>
-                        <th class="px-4 py-3 font-medium">Guardian Phone</th>
-                        <th class="px-4 py-3 text-right font-medium">Fee ({{ month_label }})</th>
-                        <th class="px-4 py-3 text-right font-medium">Status</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Student</th>
+                        <th class="px-3 py-2 font-semibold">Class</th>
+                        <th class="px-3 py-2 font-semibold">Roll No.</th>
+                        <th class="px-3 py-2 font-semibold">Guardian Phone</th>
+                        <th class="px-3 py-2 text-right font-semibold">Fee ({{ month_label }})</th>
+                        <th class="px-3 py-2 text-right font-semibold">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="r in rows.data" :key="r.id" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <span class="block font-medium">{{ r.name }}</span>
                             <span class="text-xs text-slate-400">{{ r.admission_no }} &bull; {{ r.gender }}</span>
                         </td>
-                        <td class="px-4 py-2.5">{{ r.class }}-{{ r.section }}</td>
-                        <td class="px-4 py-2.5">{{ r.roll_no }}</td>
-                        <td class="px-4 py-2.5">{{ r.guardian_phone ?? '—' }}</td>
-                        <td class="px-4 py-2.5 text-right">
+                        <td class="px-3 py-2">{{ r.class }}-{{ r.section }}</td>
+                        <td class="px-3 py-2">{{ r.roll_no }}</td>
+                        <td class="px-3 py-2">{{ r.guardian_phone ?? '—' }}</td>
+                        <td class="px-3 py-2 text-right">
                             <span v-if="r.fee_due !== null && r.fee_due !== undefined">{{ fmtRs(r.fee_paid) }} / {{ fmtRs(r.fee_due) }}</span>
                             <span v-else class="text-slate-400">—</span>
                         </td>
-                        <td class="px-4 py-2.5 text-right">
+                        <td class="px-3 py-2 text-right">
                             <span v-if="r.fee_status" class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="statusBadge(r.fee_status)">{{ r.fee_status }}</span>
                             <span v-else class="text-slate-400">—</span>
                         </td>
@@ -169,29 +169,29 @@ const inputCls = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm 
 
             <!-- Fees -->
             <table v-if="type === 'fees'" class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Student</th>
-                        <th class="px-4 py-3 font-medium">Voucher</th>
-                        <th class="px-4 py-3 font-medium">Class</th>
-                        <th class="px-4 py-3 text-right font-medium">Fee Amount</th>
-                        <th class="px-4 py-3 text-right font-medium">Paid</th>
-                        <th class="px-4 py-3 text-right font-medium">Remaining</th>
-                        <th class="px-4 py-3 text-right font-medium">Status</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Student</th>
+                        <th class="px-3 py-2 font-semibold">Voucher</th>
+                        <th class="px-3 py-2 font-semibold">Class</th>
+                        <th class="px-3 py-2 text-right font-semibold">Fee Amount</th>
+                        <th class="px-3 py-2 text-right font-semibold">Paid</th>
+                        <th class="px-3 py-2 text-right font-semibold">Remaining</th>
+                        <th class="px-3 py-2 text-right font-semibold">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="r in rows.data" :key="r.id" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <span class="block font-medium">{{ r.student }}</span>
                             <span class="text-xs text-slate-400">{{ r.admission_no }} &bull; Roll {{ r.roll_no }}</span>
                         </td>
-                        <td class="px-4 py-2.5">{{ r.voucher_no }}<span class="block text-xs text-slate-400">{{ r.month }} &bull; due {{ r.due_date }}</span></td>
-                        <td class="px-4 py-2.5">{{ r.class }}-{{ r.section }}</td>
-                        <td class="px-4 py-2.5 text-right">{{ fmtRs(r.fee_amount) }}</td>
-                        <td class="px-4 py-2.5 text-right text-emerald-600">{{ fmtRs(r.paid) }}</td>
-                        <td class="px-4 py-2.5 text-right text-amber-600">{{ fmtRs(r.remaining) }}</td>
-                        <td class="px-4 py-2.5 text-right">
+                        <td class="px-3 py-2">{{ r.voucher_no }}<span class="block text-xs text-slate-400">{{ r.month }} &bull; due {{ r.due_date }}</span></td>
+                        <td class="px-3 py-2">{{ r.class }}-{{ r.section }}</td>
+                        <td class="px-3 py-2 text-right">{{ fmtRs(r.fee_amount) }}</td>
+                        <td class="px-3 py-2 text-right text-emerald-600">{{ fmtRs(r.paid) }}</td>
+                        <td class="px-3 py-2 text-right text-amber-600">{{ fmtRs(r.remaining) }}</td>
+                        <td class="px-3 py-2 text-right">
                             <span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="statusBadge(r.status)">{{ r.status }}</span>
                         </td>
                     </tr>
@@ -201,27 +201,27 @@ const inputCls = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm 
 
             <!-- Staff -->
             <table v-if="type === 'staff'" class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Staff</th>
-                        <th class="px-4 py-3 font-medium">Designation</th>
-                        <th class="px-4 py-3 font-medium">Department</th>
-                        <th class="px-4 py-3 font-medium">Phone</th>
-                        <th class="px-4 py-3 font-medium">CNIC</th>
-                        <th class="px-4 py-3 font-medium">Joining</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Staff</th>
+                        <th class="px-3 py-2 font-semibold">Designation</th>
+                        <th class="px-3 py-2 font-semibold">Department</th>
+                        <th class="px-3 py-2 font-semibold">Phone</th>
+                        <th class="px-3 py-2 font-semibold">CNIC</th>
+                        <th class="px-3 py-2 font-semibold">Joining</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="r in rows.data" :key="r.id" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <span class="block font-medium">{{ r.name }}</span>
                             <span class="text-xs text-slate-400">{{ r.staff_code }} &bull; {{ r.gender }}</span>
                         </td>
-                        <td class="px-4 py-2.5">{{ r.designation }}</td>
-                        <td class="px-4 py-2.5 capitalize">{{ r.department }}</td>
-                        <td class="px-4 py-2.5">{{ r.phone ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ r.cnic ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ r.joining_date ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ r.designation }}</td>
+                        <td class="px-3 py-2 capitalize">{{ r.department }}</td>
+                        <td class="px-3 py-2">{{ r.phone ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ r.cnic ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ r.joining_date ?? '—' }}</td>
                     </tr>
                     <tr v-if="!rows.data.length"><td colspan="6" class="px-4 py-8 text-center text-slate-400">No staff match these filters.</td></tr>
                 </tbody>
@@ -229,23 +229,23 @@ const inputCls = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm 
 
             <!-- Attendance -->
             <table v-if="type === 'attendance'" class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Staff</th>
-                        <th class="px-4 py-3 font-medium">Designation</th>
-                        <th class="px-4 py-3 font-medium">Department</th>
-                        <th class="px-4 py-3 text-right font-medium">Status</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Staff</th>
+                        <th class="px-3 py-2 font-semibold">Designation</th>
+                        <th class="px-3 py-2 font-semibold">Department</th>
+                        <th class="px-3 py-2 text-right font-semibold">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="r in rows.data" :key="r.id" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5">
+                        <td class="px-3 py-2">
                             <span class="block font-medium">{{ r.name }}</span>
                             <span class="text-xs text-slate-400">{{ r.staff_code }}</span>
                         </td>
-                        <td class="px-4 py-2.5">{{ r.designation }}</td>
-                        <td class="px-4 py-2.5 capitalize">{{ r.department }}</td>
-                        <td class="px-4 py-2.5 text-right">
+                        <td class="px-3 py-2">{{ r.designation }}</td>
+                        <td class="px-3 py-2 capitalize">{{ r.department }}</td>
+                        <td class="px-3 py-2 text-right">
                             <span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="statusBadge(r.status)">{{ r.status.replace('_', ' ') }}</span>
                         </td>
                     </tr>

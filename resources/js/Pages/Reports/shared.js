@@ -118,8 +118,8 @@ export const fmtSide = (v) => (num(v) === 0 ? '—' : fmtRs(v))
 // the table goes full width in plain black-on-white.
 export const reportTableWrapCls =
     'mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card print:mt-3 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:shadow-none'
-export const reportThCls = 'whitespace-nowrap px-4 py-3 font-medium print:px-2 print:py-2 print:text-slate-700'
-export const reportTdCls = 'px-4 py-2.5 print:px-2 print:py-1.5 print:text-slate-900'
+export const reportThCls = 'whitespace-nowrap px-3 py-2 font-medium print:px-2 print:py-2 print:text-slate-700'
+export const reportTdCls = 'px-3 py-2 print:px-2 print:py-1.5 print:text-slate-900'
 export const theadRowCls =
     'border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border print:border-slate-300'
 export const tbodyRowCls =

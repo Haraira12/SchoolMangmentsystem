@@ -86,16 +86,16 @@ const job = computed(() => [
 
 <template>
     <AppLayout>
-        <Link href="/staff" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-rose-accent dark:text-slate-400">
+        <Link href="/staff" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 transition hover:text-rose-900 dark:text-rose-400 dark:hover:text-rose-300">
             <ArrowLeft class="h-4 w-4" /> Back to Staff List
         </Link>
 
         <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
-            <div class="flex items-start gap-4">
+            <div class="flex items-start gap-3">
                 <img v-if="st.photo_url" :src="st.photo_url" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-rose-accent/30" />
                 <span v-else class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-rose-accent text-xl font-bold uppercase text-white dark:bg-cyan-accent dark:text-night">{{ initials(st.name) }}</span>
                 <div>
-                    <h1 class="text-2xl font-semibold">{{ st.name }} <span class="text-base font-normal text-slate-400">{{ st.staff_code }}</span></h1>
+                    <h1 class="text-xl font-semibold text-[#4C0519] dark:text-slate-100">{{ st.name }} <span class="text-base font-normal text-slate-400">{{ st.staff_code }}</span></h1>
                     <p class="mt-1 flex flex-wrap items-center gap-2 text-sm">
                         <span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="staffStatusBadge(st.status)">{{ st.status_label ?? (st.status ?? '').replace('_', ' ') }}</span>
                         <span class="text-slate-500 dark:text-slate-400">{{ st.designation }} &bull; {{ st.department_label ?? st.department }} &bull; {{ st.phone }}</span>
@@ -106,9 +106,9 @@ const job = computed(() => [
                 </div>
             </div>
             <div v-if="canManage" class="flex flex-wrap gap-2">
-                <Link :href="`/staff/${st.id}/edit`" :class="btnGhost"><Pencil class="h-4 w-4" /> Edit</Link>
-                <button v-if="st.status === 'active'" @click="showCancel = !showCancel" :class="btnGhost"><X class="h-4 w-4" /> Cancel / Deactivate</button>
-                <button @click="destroyRow" :class="btnGhost"><Trash2 class="h-4 w-4" /> Delete</button>
+                <Link :href="`/staff/${st.id}/edit`" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-amber-100 text-amber-700 ring-amber-300 hover:bg-amber-200 hover:text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 dark:ring-amber-900"><Pencil class="h-4 w-4" /> Edit</Link>
+                <button v-if="st.status === 'active'" @click="showCancel = !showCancel" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-rose-100 text-rose-700 ring-rose-300 hover:bg-rose-200 hover:text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 dark:ring-rose-900"><X class="h-4 w-4" /> Cancel / Deactivate</button>
+                <button @click="destroyRow" class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition bg-red-100 text-red-700 ring-red-300 hover:bg-red-200 hover:text-red-800 dark:bg-red-950/40 dark:text-red-400 dark:ring-red-900"><Trash2 class="h-4 w-4" /> Delete</button>
             </div>
         </div>
 
@@ -119,11 +119,11 @@ const job = computed(() => [
             <button type="submit" :disabled="cancelForm.processing" class="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700">Confirm Deactivate</button>
         </form>
 
-        <div class="mt-5 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-night-border">
+        <div class="mt-4 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-night-border">
             <button v-for="t in tabs" :key="t.key" @click="tab = t.key" :class="['shrink-0 rounded-t-lg px-4 py-2 text-sm font-medium transition', tab === t.key ? 'border-b-2 border-rose-accent text-rose-accent dark:border-cyan-accent dark:text-cyan-accent' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400']">{{ t.label }}</button>
         </div>
 
-        <div v-if="tab === 'personal'" class="mt-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div v-if="tab === 'personal'" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
             <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div v-for="[label, value] in personal" :key="label">
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">{{ label }}</dt>
@@ -134,29 +134,29 @@ const job = computed(() => [
 
         <div v-if="tab === 'qualification'" class="mt-4 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Level</th>
-                        <th class="px-4 py-3 font-medium">Degree</th>
-                        <th class="px-4 py-3 font-medium">University / Board</th>
-                        <th class="px-4 py-3 font-medium">Passing Year</th>
-                        <th class="px-4 py-3 font-medium">Marks / Grade</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Level</th>
+                        <th class="px-3 py-2 font-semibold">Degree</th>
+                        <th class="px-3 py-2 font-semibold">University / Board</th>
+                        <th class="px-3 py-2 font-semibold">Passing Year</th>
+                        <th class="px-3 py-2 font-semibold">Marks / Grade</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="d in degrees" :key="d.id ?? d.degree_name" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5 capitalize">{{ d.level ?? '—' }}</td>
-                        <td class="px-4 py-2.5 font-medium">{{ d.degree_name ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ d.university ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ d.passing_year ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ d.marks_grade ?? '—' }}</td>
+                        <td class="px-3 py-2 capitalize">{{ d.level ?? '—' }}</td>
+                        <td class="px-3 py-2 font-medium">{{ d.degree_name ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ d.university ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ d.passing_year ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ d.marks_grade ?? '—' }}</td>
                     </tr>
                     <tr v-if="!degrees.length"><td colspan="5" class="px-4 py-8 text-center text-slate-400">No qualifications recorded.</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <div v-if="tab === 'job'" class="mt-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div v-if="tab === 'job'" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
             <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div v-for="[label, value] in job" :key="label">
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">{{ label }}</dt>
@@ -167,21 +167,21 @@ const job = computed(() => [
 
         <div v-if="tab === 'documents'" class="mt-4 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
             <table class="w-full text-sm">
-                <thead>
-                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                        <th class="px-4 py-3 font-medium">Document</th>
-                        <th class="px-4 py-3 font-medium">File</th>
-                        <th class="px-4 py-3 font-medium">Size</th>
-                        <th class="px-4 py-3 text-right font-medium">Download</th>
+                <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                    <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                        <th class="px-3 py-2 font-semibold">Document</th>
+                        <th class="px-3 py-2 font-semibold">File</th>
+                        <th class="px-3 py-2 font-semibold">Size</th>
+                        <th class="px-3 py-2 text-right font-semibold">Download</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="d in documents" :key="d.id" class="border-t border-slate-100 dark:border-night-border">
-                        <td class="px-4 py-2.5 capitalize">{{ d.type_label ?? d.type }}</td>
-                        <td class="px-4 py-2.5">{{ d.original_name ?? '—' }}</td>
-                        <td class="px-4 py-2.5">{{ d.size ?? '—' }}</td>
-                        <td class="px-4 py-2.5 text-right">
-                            <a v-if="d.download_url" :href="d.download_url" class="inline-flex rounded p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-rose-accent dark:text-slate-400 dark:hover:bg-night-page" title="Download"><Download class="h-4 w-4" /></a>
+                        <td class="px-3 py-2 capitalize">{{ d.type_label ?? d.type }}</td>
+                        <td class="px-3 py-2">{{ d.original_name ?? '—' }}</td>
+                        <td class="px-3 py-2">{{ d.size ?? '—' }}</td>
+                        <td class="px-3 py-2 text-right">
+                            <a v-if="d.download_url" :href="d.download_url" class="inline-flex rounded-lg p-1.5 ring-1 transition hover:-translate-y-px bg-teal-100 text-teal-700 ring-teal-300 hover:bg-teal-200 hover:text-teal-800 dark:bg-teal-950/40 dark:text-teal-400 dark:ring-teal-900" title="Download"><Download class="h-4 w-4" /></a>
                             <span v-else class="text-slate-400">—</span>
                         </td>
                     </tr>
@@ -205,18 +205,18 @@ const job = computed(() => [
             </div>
             <div class="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-border dark:bg-night-card">
                 <table class="w-full text-sm">
-                    <thead>
-                        <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-400 dark:border-night-border">
-                            <th class="px-4 py-3 font-medium">Date</th>
-                            <th class="px-4 py-3 font-medium">Status</th>
-                            <th class="px-4 py-3 font-medium">Remarks</th>
+                    <thead class="border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                        <tr class="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-rose-800 dark:border-night-border dark:text-rose-300">
+                            <th class="px-3 py-2 font-semibold">Date</th>
+                            <th class="px-3 py-2 font-semibold">Status</th>
+                            <th class="px-3 py-2 font-semibold">Remarks</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="a in attendanceHistory" :key="a.date" class="border-t border-slate-100 dark:border-night-border">
-                            <td class="whitespace-nowrap px-4 py-2.5">{{ a.date_label ?? fmtDate(a.date) }}</td>
-                            <td class="px-4 py-2.5"><span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="attendanceBadge(a.status)">{{ a.status }}</span></td>
-                            <td class="px-4 py-2.5">{{ a.remarks ?? '—' }}</td>
+                            <td class="whitespace-nowrap px-3 py-2">{{ a.date_label ?? fmtDate(a.date) }}</td>
+                            <td class="px-3 py-2"><span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize ring-1" :class="attendanceBadge(a.status)">{{ a.status }}</span></td>
+                            <td class="px-3 py-2">{{ a.remarks ?? '—' }}</td>
                         </tr>
                         <tr v-if="!attendanceHistory.length"><td colspan="3" class="px-4 py-8 text-center text-slate-400">No attendance records for this month.</td></tr>
                     </tbody>
@@ -224,7 +224,7 @@ const job = computed(() => [
             </div>
         </div>
 
-        <div v-if="tab === 'history'" class="mt-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
+        <div v-if="tab === 'history'" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-night-border dark:bg-night-card">
             <ul v-if="history.length" class="space-y-3">
                 <li v-for="h in history" :key="h.id ?? h.created_at" class="flex items-start gap-3 border-b border-slate-100 pb-3 last:border-0 dark:border-night-border">
                     <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rose-accent"></span>

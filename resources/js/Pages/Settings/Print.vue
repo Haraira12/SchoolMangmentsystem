@@ -138,7 +138,7 @@ function submit() {
     <AppLayout>
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-                <h1 class="flex items-center gap-2 text-2xl font-semibold"><Printer class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Print Settings</h1>
+                <h1 class="flex items-center gap-2 text-xl font-semibold text-[#4C0519] dark:text-slate-100"><Printer class="h-6 w-6 text-rose-accent dark:text-cyan-accent" /> Print Settings</h1>
                 <p :class="pageSubCls">One place for every printed page — fee vouchers, receipts, reports and the student ledger all use this header, logo, accent colour and footer.</p>
             </div>
             <button type="button" :class="btnPrimary" :disabled="!canManage || form.processing" data-testid="settings-print-save" @click="submit">
@@ -147,14 +147,14 @@ function submit() {
             </button>
         </div>
 
-        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
+        <p v-if="businessError" class="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">{{ businessError }}</p>
         <p v-if="!canManage" :class="noticeInfoCls"><Info class="mt-0.5 h-4 w-4 shrink-0" /><span>You can view these settings, but your role does not allow changing them.</span></p>
 
-        <form class="mt-5 grid items-start gap-5 xl:grid-cols-2" @submit.prevent="submit">
-            <div class="space-y-5">
+        <form class="mt-4 grid items-start gap-5 xl:grid-cols-2" @submit.prevent="submit">
+            <div class="space-y-4">
                 <section :class="sectionCls">
                     <h2 :class="sectionTitleCls"><Palette class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Header, Logo &amp; Signature</h2>
-                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
                         <ImageUpload
                             label="Print Logo"
                             help="Optional. If empty, the school logo from School/Campus Settings is printed."
@@ -193,7 +193,7 @@ function submit() {
 
                 <section :class="sectionCls">
                     <h2 :class="sectionTitleCls"><Printer class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Paper, Accent &amp; Copies</h2>
-                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
                         <div>
                             <label :class="labelCls" for="paper_size">Default Paper Size</label>
                             <select id="paper_size" v-model="form.paper_size" :class="inputCls" class="w-full" :disabled="!canManage">
@@ -237,7 +237,7 @@ function submit() {
                 <section :class="sectionCls">
                     <h2 :class="sectionTitleCls"><Landmark class="h-5 w-5 text-rose-accent dark:text-cyan-accent" /> Bank Details for Fee Voucher</h2>
                     <p :class="helpCls">Printed on every fee-voucher copy (School, Student and Bank). Leave blank to print a clean blank line for handwriting.</p>
-                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
                         <div>
                             <label :class="labelCls" for="bank_name">Bank Name</label>
                             <input id="bank_name" v-model="form.bank_name" type="text" :class="inputCls" class="w-full" :disabled="!canManage" placeholder="e.g. Your Bank Name" autocomplete="off" />

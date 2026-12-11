@@ -60,7 +60,7 @@ const pctTone = (p) => (num(p) >= 90
 
             <div :class="reportTableWrapCls">
                 <table class="w-full text-sm">
-                    <thead class="sticky top-0 bg-white dark:bg-night-card print:static print:bg-white">
+                    <thead class="sticky top-0 border-b-2 border-rose-200 bg-rose-50 text-rose-900 dark:border-night-border dark:bg-night-page dark:text-rose-300 print:border-slate-300 print:bg-white print:text-slate-700 print:static">
                         <tr :class="theadRowCls">
                             <th :class="reportThCls">Class</th>
                             <th :class="reportThCls" class="text-right">Students</th>
