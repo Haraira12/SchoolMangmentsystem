@@ -65,96 +65,110 @@ function statusBadge(status) {
         </div>
 
         <!-- ============ CARDS ============ -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <!-- Total students -->
-            <Link href="/dashboard/students" class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-rose-50 text-rose-accent dark:bg-rose-accent/15 dark:text-rose-400"><Users class="h-5 w-5" /></span>
+            <Link href="/dashboard/students" class="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-accent dark:bg-rose-accent/15 dark:text-rose-400"><Users class="h-5 w-5" /></span>
                     <ChevronRight class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-rose-accent" />
-                </div>
-                <p class="mt-3 text-3xl font-bold">{{ fmtNum(s.students.total) }}</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Total Admitted Students</p>
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight">{{ fmtNum(s.students.total) }}</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Total Admitted Students</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     <Link href="/dashboard/students?gender=male" class="underline decoration-dotted underline-offset-2 hover:text-rose-accent">Male {{ fmtNum(s.students.male) }}</Link>
                     &nbsp;&bull;&nbsp;
                     <Link href="/dashboard/students?gender=female" class="underline decoration-dotted underline-offset-2 hover:text-rose-accent">Female {{ fmtNum(s.students.female) }}</Link>
                 </p>
+                </div>
             </Link>
 
             <!-- Male -->
-            <Link href="/dashboard/students?gender=male" class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-rose-50 text-rose-accent dark:bg-rose-accent/15 dark:text-rose-400"><User class="h-5 w-5" /></span>
+            <Link href="/dashboard/students?gender=male" class="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-accent dark:bg-rose-accent/15 dark:text-rose-400"><User class="h-5 w-5" /></span>
                     <ChevronRight class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-rose-accent" />
-                </div>
-                <p class="mt-3 text-3xl font-bold">{{ fmtNum(s.students.male) }}</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Male Students</p>
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight">{{ fmtNum(s.students.male) }}</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Male Students</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ s.students.total ? Math.round(s.students.male / s.students.total * 100) : 0 }}% of admitted students</p>
+                </div>
             </Link>
 
             <!-- Female -->
-            <Link href="/dashboard/students?gender=female" class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-rose-50 text-rose-400 dark:bg-rose-accent/15 dark:text-rose-300"><User class="h-5 w-5" /></span>
+            <Link href="/dashboard/students?gender=female" class="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-400 dark:bg-rose-accent/15 dark:text-rose-300"><User class="h-5 w-5" /></span>
                     <ChevronRight class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-rose-accent" />
-                </div>
-                <p class="mt-3 text-3xl font-bold">{{ fmtNum(s.students.female) }}</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Female Students</p>
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight">{{ fmtNum(s.students.female) }}</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Female Students</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ s.students.total ? Math.round(s.students.female / s.students.total * 100) : 0 }}% of admitted students</p>
+                </div>
             </Link>
 
+
+            <!-- Male / Female graph (upar wali row mein) -->
+            <div class="flex flex-col justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-night-border dark:bg-night-card">
+                <p class="mb-1 text-sm font-semibold">Male / Female Students</p>
+                <DonutChart :size="92" :segments="genderSegments" center-label="Students" @select="(label) => go('/dashboard/students?gender=' + label.toLowerCase())" />
+            </div>
+
             <!-- Fee collected -->
-            <Link v-if="can.view_fees" href="/dashboard/fees?status=paid" class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><Wallet class="h-5 w-5" /></span>
-                    <ChevronRight class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-emerald-600" />
-                </div>
-                <p class="mt-3 text-3xl font-bold">{{ fmtRs(s.fees.collected) }}</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Fee Collected — {{ summary.month_label }}</p>
+            <Link v-if="can.view_fees" href="/dashboard/fees?status=paid" class="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400"><Wallet class="h-5 w-5" /></span>
+                    <ChevronRight class="order-last ml-auto h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-emerald-600" />
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight">{{ fmtRs(s.fees.collected) }}</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Fee Collected — {{ summary.month_label }}</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ fmtNum(s.fees.paid_students) }} students paid &bull; {{ fmtNum(s.fees.partial_count) }} partial</p>
-            </Link>
-            <div v-else class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 dark:bg-night-page"><Lock class="h-5 w-5" /></span>
                 </div>
-                <p class="mt-3 text-3xl font-bold text-slate-300 dark:text-slate-600">—</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Fee Collected</p>
+            </Link>
+            <div v-else class="flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-night-page"><Lock class="h-5 w-5" /></span>
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight text-slate-300 dark:text-slate-600">—</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Fee Collected</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Finance totals are hidden for your role.</p>
+                </div>
             </div>
 
             <!-- Fee pending -->
-            <Link v-if="can.view_fees" href="/dashboard/fees?status=remaining" class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><CircleAlert class="h-5 w-5" /></span>
-                    <ChevronRight class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-amber-600" />
-                </div>
-                <p class="mt-3 text-3xl font-bold">{{ fmtRs(s.fees.pending) }}</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Fee Pending — {{ summary.month_label }}</p>
+            <Link v-if="can.view_fees" href="/dashboard/fees?status=remaining" class="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400"><CircleAlert class="h-5 w-5" /></span>
+                    <ChevronRight class="order-last ml-auto h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-amber-600" />
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight">{{ fmtRs(s.fees.pending) }}</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Fee Pending — {{ summary.month_label }}</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ fmtNum(s.fees.remaining_students) }} students remaining &bull; of {{ fmtRs(s.fees.total_due) }} due</p>
-            </Link>
-            <div v-else class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400 dark:bg-night-page"><Lock class="h-5 w-5" /></span>
                 </div>
-                <p class="mt-3 text-3xl font-bold text-slate-300 dark:text-slate-600">—</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Fee Pending</p>
+            </Link>
+            <div v-else class="flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-night-page"><Lock class="h-5 w-5" /></span>
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight text-slate-300 dark:text-slate-600">—</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Fee Pending</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Finance totals are hidden for your role.</p>
+                </div>
             </div>
 
             <!-- Total staff -->
-            <Link href="/dashboard/staff" class="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
-                <div class="flex items-start justify-between">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400"><Briefcase class="h-5 w-5" /></span>
-                    <ChevronRight class="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-sky-600" />
-                </div>
-                <p class="mt-3 text-3xl font-bold">{{ fmtNum(s.staff.total) }}</p>
-                <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Total Staff</p>
+            <Link href="/dashboard/staff" class="group flex items-center gap-3.5 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-night-border dark:bg-night-card">
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400"><Briefcase class="h-5 w-5" /></span>
+                    <ChevronRight class="order-last ml-auto h-4 w-4 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-sky-600" />
+                <div class="min-w-0">
+                <p class="text-2xl font-bold leading-tight">{{ fmtNum(s.staff.total) }}</p>
+                <p class="text-sm font-medium leading-tight text-slate-600 dark:text-slate-300">Total Staff</p>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Teaching {{ fmtNum(s.staff.teaching) }} &bull; Admin {{ fmtNum(s.staff.admin) }} &bull; Support {{ fmtNum(s.staff.support) }}
                     <span class="text-slate-300 dark:text-slate-600">|</span>
                     M {{ fmtNum(s.staff.male) }} / F {{ fmtNum(s.staff.female) }}
                 </p>
+                </div>
             </Link>
+
+            <!-- Fee graph (doosri row mein) -->
+            <div class="flex flex-col justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-night-border dark:bg-night-card">
+                <p class="mb-1 text-sm font-semibold">Fee Collected vs Pending</p>
+                <DonutChart v-if="can.view_fees" :size="92" :segments="feeSegments" center-label="Total Due" @select="(label) => go(label === 'Collected' ? '/dashboard/fees?status=paid' : '/dashboard/fees?status=remaining')" />
+                <p v-else class="flex items-center gap-2 py-6 text-sm text-slate-500 dark:text-slate-400"><Lock class="h-4 w-4" /> Finance graphs are hidden for your role.</p>
+            </div>
         </div>
 
         <!-- Today's attendance strip -->
@@ -165,25 +179,11 @@ function statusBadge(status) {
             <span class="text-sm"><span class="font-bold text-sky-600">{{ fmtNum(s.attendance.leave) }}</span> <span class="text-slate-500 dark:text-slate-400">Leave</span></span>
             <span v-if="s.attendance.late" class="text-sm"><span class="font-bold text-amber-600">{{ fmtNum(s.attendance.late) }}</span> <span class="text-slate-500 dark:text-slate-400">Late</span></span>
             <span v-if="s.attendance.not_marked" class="text-sm"><span class="font-bold text-slate-500">{{ fmtNum(s.attendance.not_marked) }}</span> <span class="text-slate-500 dark:text-slate-400">Not marked</span></span>
-            <ChevronRight class="ml-auto h-4 w-4 text-slate-300" />
+            <ChevronRight class="order-last ml-auto h-4 w-4 text-slate-300" />
         </Link>
 
         <!-- ============ GRAPHS ============ -->
         <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
-                <h2 class="text-base font-semibold">Male / Female Students</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Click a slice or a row for the full list.</p>
-                <DonutChart class="mt-4" :segments="genderSegments" center-label="Students" @select="(label) => go('/dashboard/students?gender=' + label.toLowerCase())" />
-            </div>
-
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
-                <h2 class="text-base font-semibold">Fee Collected vs Pending — {{ summary.month_label }}</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Click a slice or a row for the full list.</p>
-                <template v-if="can.view_fees">
-                    <DonutChart class="mt-4" :segments="feeSegments" center-label="Total Due" :format="fmtRs" @select="(label) => go(label === 'Collected' ? '/dashboard/fees?status=paid' : '/dashboard/fees?status=remaining')" />
-                </template>
-                <p v-else class="mt-8 flex items-center gap-2 py-10 text-sm text-slate-500 dark:text-slate-400"><Lock class="h-4 w-4" /> Finance graphs are hidden for your role.</p>
-            </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-night-border dark:bg-night-card">
                 <h2 class="text-base font-semibold">Monthly Collection Trend</h2>
